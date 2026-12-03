@@ -323,9 +323,17 @@ body {
     font-size: 14px;
   }
 
+  body {
+    grid-template-columns: 10ch auto 10ch;
+  }
+
   #nav,
   #pde-chart,
   #toolbar {
     display: none;
+  }
+
+  #about {
+    grid-template-columns: auto;
   }
 }
