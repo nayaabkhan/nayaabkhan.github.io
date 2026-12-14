@@ -69,11 +69,12 @@ select {
 }
 
 a {
-  color: brown;
+  color: var(--prim);
 }
 
 :root {
   --bg: white;
+  --prim: blue;
 }
 
 :root {
@@ -101,7 +102,7 @@ li {
   margin-bottom: 0.5rem;
 
   &::marker {
-    color: color-mix(in srgb, brown 60%, transparent);
+    color: color-mix(in srgb, var(--prim) 60%, transparent);
   }
 }
 
