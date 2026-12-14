@@ -1,342 +1,388 @@
 @font-face {
-  src:
-    url("fonts/mrseaves.woff2") format("woff2"),
-    url("fonts/mrseaves.woff") format("woff");
-  font-family: "Mrs Eaves";
-  font-style: normal;
-  font-weight: normal;
-}
-
-@font-face {
-  src:
-    url("fonts/mrseaves-bold.woff2") format("woff2"),
-    url("fonts/mrseaves-bold.woff") format("woff");
-  font-family: "Mrs Eaves";
-  font-style: normal;
-  font-weight: bold;
-}
-
-@font-face {
-  src:
-    url("fonts/mrseaves-italics.woff2") format("woff2"),
-    url("fonts/mrseaves-italics.woff") format("woff");
-  font-family: "Mrs Eaves";
-  font-style: italic;
-  font-weight: normal;
-}
-
-@font-face {
-  src:
-    url("fonts/OutputSans-Regular.woff2") format("woff2"),
-    url("fonts/OutputSans-Regular.woff") format("woff");
+  src: url("fonts/OutputSans-Regular.woff2") format("woff2"), url("fonts/OutputSans-Regular.woff") format("woff");
   font-family: "Output Sans";
   font-style: normal;
   font-weight: normal;
+  font-display: swap;
 }
 
 @font-face {
-  src:
-    url("fonts/OutputSans-Bold.woff2") format("woff2"),
-    url("fonts/OutputSans-Bold.woff") format("woff");
+  src: url("fonts/OutputSans-Bold.woff2") format("woff2"), url("fonts/OutputSans-Bold.woff") format("woff");
   font-family: "Output Sans";
   font-style: normal;
   font-weight: bold;
+  font-display: swap;
 }
 
 @font-face {
-  src:
-    url("fonts/OutputSans-Italic.woff2") format("woff2"),
-    url("fonts/OutputSans-Italic.woff") format("woff");
-  font-family: "Output Sans";
-  font-style: italic;
+  src: url("fonts/mrseaves.woff2") format("woff2"), url("fonts/mrseaves.woff") format("woff");
+  font-family: "Mrs Eaves";
+  font-style: normal;
   font-weight: normal;
+  font-display: swap;
 }
 
+@font-face {
+  src: url("fonts/mrseaves-italics.woff2") format("woff2"), url("fonts/mrseaves-italics.woff") format("woff");
+  font-family: "Mrs Eaves";
+  font-style: italic;
+  font-weight: normal;
+  font-display: swap;
+}
 
-/* We used to start with a CSS reset or normalize, no more */
-/* But this is still needed, sadly. */
-*,
-*::before,
-*::after {
+:root {
+  color-scheme: light dark;
+
+  --serif: "Mrs Eaves", Georgia, serif;
+  --sans: "Output Sans", system-ui, sans-serif;
+
+  --parch: light-dark(oklch(99% 0.004 90), oklch(18% 0.01 260));
+  --surface: light-dark(oklch(96.5% 0.008 90), oklch(23% 0.012 260));
+  --ink: light-dark(oklch(22% 0.01 260), oklch(92% 0.01 90));
+  --ink-lighter: light-dark(oklch(48% 0.01 260), oklch(70% 0.01 260));
+  --line: light-dark(oklch(88% 0.01 90), oklch(32% 0.01 260));
+  --primary: light-dark(oklch(48% 0.2 264), oklch(76% 0.12 264));
+  --secondary: light-dark(oklch(52% 0.14 35), oklch(74% 0.12 45));
+}
+
+*, *::before, *::after {
   box-sizing: border-box;
-}
-
-input,
-button,
-textarea,
-select {
-  font: inherit;
-}
-
-a {
-  color: var(--prim);
-}
-
-:root {
-  --bg: white;
-  --prim: blue;
-}
-
-:root {
-  font: 20px "Mrs Eaves", Times, serif;
-  -webkit-font-smoothing: antialiased;
-  line-height: 1.45;
-  background-color: var(--bg);
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-ol,
-ul {
   margin: 0;
   padding: 0;
-  font-weight: normal;
 }
 
-li {
-  margin-bottom: 0.5rem;
+html {
+  font: 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
 
-  &::marker {
-    color: color-mix(in srgb, var(--prim) 60%, transparent);
-  }
-}
+  background: var(--parch);
+  color: var(--ink);
 
-a {
-  text-underline-offset: 4px;
-  text-decoration-style: dashed;
-  /* color-mix is my new favourite CSS feature */
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  scroll-behavior: smooth;
 }
 
 body {
+  min-block-size: 100vb;
+  max-inline-size: 75rem;
+  margin-inline: auto;
+  padding: 2rem;
+
+  @media (width >= 60rem) {
+    padding: 4rem;
+  }
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  text-wrap: balance;
+  font-weight: normal;
+  text-box-trim: trim-both;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+li:not(:last-child) {
+  margin-block-end: 0.35rem;
+}
+
+em {
+  color: var(--ink);
+}
+
+a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin-block: 3rem;
+}
+
+/* --- */
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+
+.header-intro {
+  display: flex;
+  flex-direction: column;
+  margin-block-end: 1rem;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-lighter);
+}
+
+.page-title {
+  font-size: 3rem;
+  margin-block-start: 0.5rem;
+  margin-block-end: 0.5rem;
+}
+
+.tagline {
+  font: 22px/1.5 var(--serif);
+  color: var(--ink-lighter);
+}
+
+.header-roles {
+  margin-block-end: 1rem;
+
+  list-style: none;
+  display: flex;
+  color: var(--secondary);
+
+  li:not(:last-child)::after {
+    margin-inline: 0.5rem;
+    content: "/";
+    opacity: 0.25;
+  }
+}
+
+.header-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  @media (width >= 60rem) {
+    flex-direction: row;
+    gap: 2rem;
+  }
+
+  dt {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-lighter);
+  }
+}
+
+.layout {
   display: grid;
-  grid-template-columns: minmax(1rem, 1fr) fit-content(65ch) minmax(1rem, 1fr);
-  grid-template-areas:
-    "lgutter toolbar rgutter"
-    "lgutter header rgutter"
-    "lgutter nav rgutter"
-    "lgutter main rgutter"
-    "lgutter footer rgutter";
-  row-gap: 2rem;
-  padding-block: 1rem;
-}
+  grid-template-areas: "main" "aside";
+  gap: 5rem;
 
-#toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  justify-content: end;
-  gap: 0.5rem;
-
-  grid-area: toolbar;
-
-  button {
-    appearance: none;
-    background: none;
-    border: 1px solid currentColor;
-    text-box-trim: trim-end;
-  }
-}
-
-#font-switcher {
-  display: flex;
-  align-items: stretch;
-
-  input {
-    appearance: none;
-    margin: 0;
-    width: 0;
-    height: 0;
-    opacity: 0;
+  @media (width >= 60rem) {
+    grid-template-areas: "main aside";
+    grid-template-columns: 1fr 17rem;
+    align-items: start;
   }
 
-  label {
-    border: 1px solid #101010;
-    padding: 2px 8px;
-    text-box-trim: trim-end;
+  aside {
+    display: grid;
+    gap: 2rem;
+    grid-area: aside;
 
-    &:has(:checked) {
-      background-color: #101010;
-      color: white;
+    @media (width >= 60rem) {
+      position: sticky;
+      top: 1.5rem;
+    }
+
+    h2 {
+      font-family: var(--sans);
+      font-weight: bold;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-lighter);
+      margin-block-end: 1rem;
+    }
+  }
+
+  main {
+    display: grid;
+    gap: 4rem;
+    grid-area: main;
+
+    h2 {
+      font-size: 1.875rem;
+      margin-block-end: 1.5rem;
     }
   }
 }
 
-#header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
+section {
+  display: grid;
 
-  grid-area: header;
-}
-
-#footer {
-  grid-area: footer;
-}
-
-#skills {
-  display: flex;
-  list-style-type: none;
-
-  & li:not(:last-child)::after {
-    content: "•";
-    margin-inline: 0.5ch;
-    opacity: 0.5;
+  & > p {
+    margin-block-end: 1rem;
   }
 }
 
-#nav {
-  grid-area: nav;
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
 
-  ol {
-    display: flex;
-    justify-content: center;
-    list-style-type: none;
+  fieldset {
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 1rem;
+
+    display: grid;
     gap: 1rem;
+
+    p {
+      margin: 0;
+    }
+
+    footer {
+      margin-block-start: auto;
+      color: var(--ink-lighter);
+    }
+  }
+
+  legend {
+    margin-inline: -4px;
+    padding-inline: 4px;
+
+    font-weight: bold;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    color: var(--secondary);
+  }
+}
+
+.timeline {
+  list-style: none;
+  display: grid;
+
+  & > li {
+    border-inline-start: 1px dashed var(--line);
+    padding-block: 1.5rem;
+    display: grid;
+
+    &:not(:last-child) {
+      border-bottom: 1px dashed var(--line);
+    }
+  }
+
+  header {
+    padding-inline: 2rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  h3 {
+    font-family: var(--sans);
+    font-weight: bold;
+
+    span {
+      font-weight: normal;
+      color: var(--ink-lighter);
+      font-size: 0.9em;
+      margin-inline-start: 0.25rem;
+    }
+  }
+}
+
+.role {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1rem;
+  padding-inline: 2rem;
+
+  &:not(:last-child) {
+    border-bottom: 1px dashed var(--line);
+  }
+
+  h4 {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  ul {
+    padding-inline-start: 1rem;
+  }
+
+  li {
+    &::marker {
+      color: color-mix(in oklch, var(--primary) 70%, transparent);
+    }
+  }
+}
+
+.timeline-dates {
+  font-variant-numeric: tabular-nums;
+  font-weight: normal;
+  color: var(--ink-lighter);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  letter-spacing: normal;
+}
+
+.skill {
+  border: 1px solid var(--line);
+  padding: 1rem;
+
+  display: grid;
+  gap: 1rem;
+
+  &:not(:last-child) {
+    margin-block-end: 1rem;
+  }
+
+  h3 {
+    font-family: var(--sans);
+    font-weight: bold;
+    font-size: 1rem;
+  }
+
+  ul {
+    padding-inline-start: 1rem;
+  }
+}
+
+.tech-stack {
+  display: grid;
+  gap: 0.25rem;
+
+  dt {
+    font-weight: bold;
+  }
+
+  dd:not(:last-child) {
+    margin-block-end: 1rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
   li {
     margin: 0;
-  }
-}
-
-#contact {
-  display: flex;
-  flex-direction: column;
-
-  &>span {
-    -webkit-user-select: all;
-    user-select: all;
-  }
-}
-
-#main {
-  display: grid;
-  gap: 3rem;
-
-  grid-area: main;
-}
-
-#about {
-  display: grid;
-  grid-template-areas: "para" "figure";
-
-  #paragroup {
-    grid-area: para;
-
-    p {
-      margin-bottom: 1rem;
-    }
-  }
-
-  svg {
-    width: 100%;
-    grid-area: figure;
-  }
-}
-
-@media (width >=70ch) {
-  #about {
-    grid-template-areas: "para figure";
-    grid-template-columns: auto 350px;
-  }
-}
-
-#highlights {
-  & blockquote {
-    margin: 0;
-    padding: 1rem;
-    border: 1px solid black;
-  }
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
-}
-
-.section {
-  display: grid;
-  gap: 1rem;
-
-  h2 {
-    position: sticky;
-    top: 0;
-    background-color: alpha(from var(--bg) / 90%);
-  }
-}
-
-#work-history {
-  article {
-    display: grid;
-    gap: 0.75rem;
-  }
-
-  article h3 {
-    font-weight: bold;
-  }
-
-  article h4 {
-    font-weight: bold;
-    text-transform: uppercase;
-  }
-}
-
-#technical-skills {
-  display: grid;
-  gap: 2rem;
-  align-items: start;
-
-  article {
-    display: grid;
-    gap: 0.75rem;
-  }
-
-  article h3 {
-    font-weight: bold;
-  }
-}
-
-@media (width >=70ch) {
-  #technical-skills {
-    grid-template-columns: 1fr 1fr;
-
-    h2 {
-      grid-column: span 2;
-    }
-  }
-}
-
-
-@media print {
-  :root {
-    font-size: 14px;
-  }
-
-  body {
-    grid-template-columns: 10ch auto 10ch;
-  }
-
-  #nav,
-  #pde-chart,
-  #toolbar {
-    display: none;
-  }
-
-  #about {
-    grid-template-columns: auto;
+    padding: 0.05rem 0.5rem;
+    background: var(--surface);
+    border-radius: 0.3rem;
   }
 }
