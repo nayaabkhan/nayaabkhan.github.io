@@ -2,9 +2,10 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
-    <title>CV of Nayaab Khan</title>
+    <title>Nayaab Khan · CV</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="stylesheet" href="/styles.css" />
 
     <meta name="description" content="Nayaab Khan: Fullstack, designer, and tinkerer working where product, design and code meet. 14+ years shipping remote for teams in France, the UK and Australia.">
@@ -18,351 +19,354 @@
   </head>
 
   <body>
-    <div id="toolbar">
-      <form id="font-switcher">
-        <label
-          ><input
-            type="radio"
-            name="font-type"
-            data-family="Mrs Eaves, serif"
-            data-size="20px"
-            data-leading="1.45"
-            aria-label="Serif"
-            checked
-          />𝐴</label
-        >
-        <label
-          ><input
-            type="radio"
-            name="font-type"
-            data-family="Output Sans, sans-serif"
-            data-size="16px"
-            data-leading="1.55"
-            aria-label="Sans"
-          />𝘈</label
-        >
-      </form>
-
-      <button type="button" onclick="window.print()">Print</button>
-    </div>
-
-    <header id="header">
-      <div>
-        <h1>CV of Nayaab Khan</h1>
-        <ol id="skills">
+    <header class="masthead">
+      <div class="masthead__intro">
+        <p class="eyebrow">Curriculum Vitae</p>
+        <h1>Nayaab Khan</h1>
+        <p class="tagline">
+          Engineer, designer, and <em>tinkerer</em>, working where product, design and code meet.
+        </p>
+        <ul class="roles" aria-label="Focus areas">
           <li>Fullstack React</li>
           <li>Design</li>
           <li>Usability</li>
           <li>AI Native</li>
-        </ol>
+        </ul>
       </div>
 
-      <div id="contact">
-        <span>khannayaab@gmail.com</span>
-        <span>+91 8511 367 421</span>
-        <a href="https://github.com/nayaabkhan" target="_blank">github.com/nayaabkhan</a>
-        <span>India (UTC+5:30)</span>
-      </div>
+      <dl class="contact">
+        <div><dt>Email</dt><dd><a href="mailto:khannayaab@gmail.com">khannayaab@gmail.com</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+918511367421">+91 8511 367 421</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/nayaabkhan" target="_blank">github.com/nayaabkhan</a></dd></div>
+        <div><dt>Based in</dt><dd>India (UTC+5:30), remote since 2014</dd></div>
+      </dl>
+
+      <button type="button" class="print-button" onclick="window.print()">Print / PDF</button>
     </header>
 
-    <nav id="nav">
-      <ol>
-        <li><a href="#highlights">Highlights</a></li>
-        <li><a href="#work-history">History</a></li>
-        <li><a href="#technical-skills">Skills</a></li>
-        <li><a href="#education">Education</a></li>
-      </ol>
-    </nav>
+    <div class="layout">
+      <main class="main">
+        <section id="about" class="section about" aria-labelledby="about-title">
+          <h2 id="about-title" class="section__title">Profile</h2>
 
-    <main id="main">
-      <section id="about" class="section">
-        <h2 class="sr-only">About</h2>
+          <div class="about__body">
+            <p>
+              I’ve been making stuff on the internet since 2009. I take business problems and ship working
+              solutions, working directly with the customer from research to launch.
+            </p>
+            <p>
+              Over a decade of remote work for teams in France, the UK and Australia has made me a
+              <a href="https://signalvnoise.com/posts/1430-hire-managers-of-one" target="_blank">manager of one</a>.
+            </p>
+          </div>
 
-        <div id="paragroup">
-          <p>
-            An engineer, designer, and <em>tinkerer</em> at heart, I’ve been making stuff on the internet since 2009. I
-            thrive where product, design, and engineering meet.
-          </p>
-          <p>
-            I take business problems and ship working solutions, working directly with the customer from research to launch.
-          </p>
-          <p>
-            And 12+ years of remote work have made me a
-            <a href="https://signalvnoise.com/posts/1430-hire-managers-of-one" target="_blank">manager of one</a>.
-          </p>
-        </div>
+          <svg class="venn" xmlns="http://www.w3.org/2000/svg" viewBox="40 25 520 490" role="img"
+               aria-label="Venn diagram: I sit where Product, Design and Code overlap">
+            <g stroke-width="3" fill="none" stroke="currentColor" stroke-opacity="0.55">
+              <circle cx="300" cy="184.53" r="145" />
+              <circle cx="200" cy="357.74" r="145" />
+              <circle cx="400" cy="357.74" r="145" />
+            </g>
+            <g font-size="32" fill="currentColor" text-anchor="middle" dominant-baseline="central">
+              <text x="300" y="150">Product</text>
+              <text x="160" y="390">Design</text>
+              <text x="440" y="390">Code</text>
+              <text x="300" y="300" class="venn__me">Me</text>
+            </g>
+          </svg>
+        </section>
 
-        <svg id="pde-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
-          <g fill-opacity="0.42" stroke-width="3">
-            <circle cx="300" cy="184.53" r="145" stroke="currentColor" fill="none" />
-            <circle cx="200" cy="357.74" r="145" stroke="currentColor" fill="none" />
-            <circle cx="400" cy="357.74" r="145" stroke="currentColor" fill="none" />
-          </g>
+        <section id="highlights" class="section" aria-labelledby="highlights-title">
+          <h2 id="highlights-title" class="section__title">Highlights</h2>
 
-          <g font-size="30" font-style="italic" fill="currentColor">
-            <text x="300" y="300" text-anchor="middle" dominant-baseline="central" fill="brown">Me</text>
-
-            <text x="300" y="184.53" text-anchor="middle" dominant-baseline="central">Product</text>
-            <text x="200" y="357.74" text-anchor="middle" dominant-baseline="central">Design</text>
-            <text x="400" y="357.74" text-anchor="middle" dominant-baseline="central">Code</text>
-          </g>
-        </svg>
-      </section>
-
-      <section id="highlights" class="section">
-        <h2>Highlights</h2>
-
-        <ol>
-          <li>
-            <strong>TCS 2012</strong>: Solely designed and shipped a critical RFC for ABN AMRO Bank (Intl.) that
-            processed bulk data pipeline using IBM DataStage.
-          </li>
-          <li>
-            <strong>StarOfService 2015</strong>: Helped the business bump the conversion rate from 3% to 9% by fixing
-            website performance and bugs on fragmented Android browsers found via BrowserStack.
-          </li>
-          <li>
-            <strong>StarOfService 2020</strong>: Implemented a new working process (<a
-              href="https://basecamp.com/shapeup"
-              target="_blank"
-              >Shape Up</a
-            >) to help the product, engineering, and design team work closer together.
-          </li>
-          <li>
-            <strong>Vanilla Extract 2022</strong>: Helped the open-source library
-            <a href="https://github.com/vanilla-extract-css/vanilla-extract/pull/621/changes" target="_blank">fix</a> a
-            long running performance issue.
-            <blockquote>
-              <p lang="en" dir="ltr">
-                Thanks to @iamnayaabkhan, we fixed a long running perf issue when building large CSS files in webpack
-                with 🧁 vanilla-extract today. Any heavy Sprinkles users will likely see a decent start time speed up.
-                So good when open source works 😃
+          <ol class="highlights">
+            <li class="highlight">
+              <p class="highlight__meta">DuctingDirect · 2026</p>
+              <p class="highlight__figure">New category</p>
+              <p>
+                Launched made-to-measure rectangular ducts through a 3D customizer with unlimited configurations,
+                shipped in a month.
               </p>
-              &mdash; Matt Jones (@mattcompiles)
-              <a href="https://x.com/mattcompiles/status/1504695053079707649?ref_src=twsrc%5Etfw">March 18, 2022</a>
-            </blockquote>
-          </li>
-          <li>
-            <strong>DuctingDirect 2026</strong>: Helped the business launch a new category, made-to-measure rectangular
-            ducts, through a 3D customizer with unlimited configurations.
-          </li>
-        </ol>
-      </section>
+            </li>
+            <li class="highlight">
+              <p class="highlight__meta">Vanilla Extract · 2022</p>
+              <p class="highlight__figure">Open-source fix</p>
+              <p>
+                <a href="https://github.com/vanilla-extract-css/vanilla-extract/pull/621/changes" target="_blank">Fixed</a>
+                a long-running build performance issue for large CSS files in webpack.
+              </p>
+              <blockquote class="highlight__quote">
+                <p>“…we fixed a long running perf issue… So good when open source works 😃”</p>
+                <footer>
+                  Matt Jones, maintainer ·
+                  <a href="https://x.com/mattcompiles/status/1504695053079707649" target="_blank">Mar 2022</a>
+                </footer>
+              </blockquote>
+            </li>
+            <li class="highlight">
+              <p class="highlight__meta">StarOfService · 2020</p>
+              <p class="highlight__figure">Shape Up</p>
+              <p>
+                Introduced <a href="https://basecamp.com/shapeup" target="_blank">Shape Up</a> so product,
+                engineering and design could work closer together.
+              </p>
+            </li>
+            <li class="highlight">
+              <p class="highlight__meta">StarOfService · 2015</p>
+              <p class="highlight__figure">3% → 9%</p>
+              <p>
+                Tripled the conversion rate by fixing performance and bugs on fragmented Android browsers.
+              </p>
+            </li>
+            <li class="highlight">
+              <p class="highlight__meta">TCS for ABN AMRO · 2012</p>
+              <p class="highlight__figure">Solo RFC</p>
+              <p>
+                Designed and shipped a critical bulk data pipeline in IBM DataStage, saving the client significant
+                infrastructure costs.
+              </p>
+            </li>
+          </ol>
+        </section>
 
-      <section id="work-history" class="section">
-        <h2>Work History</h2>
+        <section id="experience" class="section" aria-labelledby="experience-title">
+          <h2 id="experience-title" class="section__title">Experience</h2>
 
-        <article>
-          <header>
-            <h3>DuctingDirect UK, 2024 – 2026</h3>
-            <h4>Storefront Design & Engineering</h4>
-          </header>
-          <p>Responsible for managing their storefront and improving sales.</p>
-          <ul>
-            <li>Improved conversion, sales, and made it possible to ship faster by moving to Shopify.</li>
+          <ol class="timeline">
+            <li class="job">
+              <header class="job__header">
+                <h3 class="job__company">DuctingDirect <span class="job__place">UK</span></h3>
+                <p class="job__dates"><time>2024</time> – <time>2026</time></p>
+              </header>
+              <div class="role">
+                <h4 class="role__title">Storefront Design &amp; Engineering</h4>
+                <p>Responsible for managing the storefront and improving sales.</p>
+                <ul>
+                  <li>Improved conversion and sales, and made it possible to ship faster, by moving to Shopify.</li>
+                  <li>
+                    Built a custom Shopify app for infinite options with a live 3D customizer, letting the business
+                    launch an entirely new category and gain an edge over competitors. Built with Claude and shipped
+                    in a month.
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="job">
+              <header class="job__header">
+                <h3 class="job__company">RoboMama <span class="job__place">Australia</span></h3>
+                <p class="job__dates"><time>2023</time> – <time>2024</time></p>
+              </header>
+              <div class="role">
+                <h4 class="role__title">Product &amp; Engineering</h4>
+                <ul>
+                  <li>Developed an embedded application on ARM and Linux for the burger machines.</li>
+                  <li>
+                    Built the web infrastructure for administration, fleet management, and
+                    <abbr title="Over-the-air">OTA</abbr> firmware upgrades of the machines.
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="job">
+              <header class="job__header">
+                <h3 class="job__company">StarOfService <span class="job__place">France</span></h3>
+                <p class="job__dates"><time>2014</time> – <time>2023</time></p>
+              </header>
+
+              <div class="role">
+                <h4 class="role__title">Product Design Engineer <span class="role__dates">2020 – 2023</span></h4>
+                <p>
+                  Worked with the
+                  <button type="button" class="term" popovertarget="def-pde">PDE</button>
+                  team to align them on features, processes, and estimations.
+                </p>
+                <ul>
+                  <li>Ran regular “State of the Platform” updates on new web technologies (2021).</li>
+                  <li>Taught “perceived performance” and set performance budgets (2021).</li>
+                  <li>
+                    Helped set up a
+                    <a href="https://prism-system-dj3mdp4i1-nayaabkhan.vercel.app" target="_blank">live design system</a>
+                    for the rebranding (2022).
+                  </li>
+                  <li>Built a culture of user testing through usability sessions and prototype testing (2022).</li>
+                </ul>
+              </div>
+
+              <div class="role">
+                <h4 class="role__title">Lead Front-end Developer <span class="role__dates">2015 – 2020</span></h4>
+                <ul>
+                  <li>Led and mentored a team of engineers who stayed for 5 years, stabilising engineering (2015).</li>
+                  <li>Led the migration from jQuery UI and Angular to React (2015).</li>
+                  <li>Led development of an early in-house React framework (2016).</li>
+                  <li>Worked with the platform team to split the monolith into micro-services (2018).</li>
+                  <li>Set up a design system to harmonise the UI with living documentation (2018).</li>
+                  <li>Set Shape Up as the new shipping process and facilitated its adoption (2020).</li>
+                </ul>
+              </div>
+
+              <div class="role">
+                <h4 class="role__title">Full-Stack Developer <span class="role__dates">2014 – 2015</span></h4>
+                <ul>
+                  <li>Joined as the company’s first and only developer, building its early-stage features.</li>
+                  <li>Built features end to end: design, back-end, and front-end.</li>
+                  <li>Provided design and UX input to the new design team, and helped internationalise the app.</li>
+                  <li>Rewrote and optimised the landing pages, lifting conversion from 3% to 9%.</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="job">
+              <header class="job__header">
+                <h3 class="job__company">Tata Consultancy Services <span class="job__place">for ABN AMRO, Netherlands</span></h3>
+                <p class="job__dates"><time>2012</time> – <time>2014</time></p>
+              </header>
+              <div class="role">
+                <h4 class="role__title">IBM DataStage &amp; Unix Developer</h4>
+                <ul>
+                  <li>
+                    Developed features for the Triple’A portfolio management tool, mainly shell scripting and IBM
+                    DataStage maps.
+                  </li>
+                  <li>
+                    Youngest team member ever nominated for cross-cultural training and offered onsite in under a year.
+                  </li>
+                  <li>
+                    Solely designed and shipped a critical RFC for a bulk data pipeline, saving the client significant
+                    infrastructure costs.
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section id="skills" class="section" aria-labelledby="skills-title">
+          <h2 id="skills-title" class="section__title">Skills</h2>
+
+          <div class="skills">
+            <article class="skill">
+              <h3>Next.js &amp; TanStack Start</h3>
+              <ul>
+                <li>Data fetching trade-offs: server, static with ISR, and client.</li>
+                <li>CSS that scales with vanilla-extract and Tailwind.</li>
+                <li>Keep codebases maintainable and fast, where and when it matters.</li>
+                <li>Led the Next.js 13 upgrade at StarOfService.</li>
+                <li>CI (GitHub Actions) and CD (Vercel) for frequent, quality-checked shipping.</li>
+              </ul>
+            </article>
+
+            <article class="skill">
+              <h3>GraphQL &amp; Micro-services</h3>
+              <ul>
+                <li>Built a production chat back-end with GraphQL and Prisma.</li>
+                <li>Know the trade-offs of schema-driven and code-driven approaches.</li>
+                <li>Design schemas that are easy to use and hard to misuse, guided by client use cases.</li>
+                <li>Work with domain experts early; generate API docs from schema annotations.</li>
+                <li>Ship with Docker and Kubernetes.</li>
+              </ul>
+            </article>
+
+            <article class="skill">
+              <h3>Design Systems</h3>
+              <ul>
+                <li>Living documentation of components.</li>
+                <li>A fair liaison between front-end and design.</li>
+                <li>Enough engineering and design depth to collaborate well with both.</li>
+                <li>Run the RFC process for systematic component changes.</li>
+              </ul>
+            </article>
+
+            <article class="skill">
+              <h3>Usability &amp; Research</h3>
+              <ul>
+                <li>
+                  A developed
+                  <button type="button" class="term" popovertarget="def-taste">taste</button>
+                  for good design.
+                </li>
+                <li>Prototype UIs and interactions in Figma.</li>
+                <li>Run usability research with scenarios and participant screening.</li>
+              </ul>
+              <p class="skill__tools">Figma · Sketch</p>
+            </article>
+
+            <article class="skill">
+              <h3>AI &amp; Productivity</h3>
+              <ul>
+                <li>Plan work for token efficiency, ease of review, speed, and low error rates.</li>
+                <li>Structured AI work over one-shotting.</li>
+                <li>Make sure learning isn’t hampered by AI use.</li>
+              </ul>
+              <p class="skill__tools">Claude Code · Codex</p>
+            </article>
+
+            <article class="skill">
+              <h3>Growth &amp; Conversion</h3>
+              <ul>
+                <li>Read data to find opportunities for improvement.</li>
+                <li>Set up A/B tests with the business to evaluate hypotheses without disruption.</li>
+              </ul>
+              <p class="skill__tools">Clarity · Google Analytics · Mixpanel</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <aside class="aside" aria-label="Summary">
+        <section class="aside__block" aria-labelledby="stack-title">
+          <h2 id="stack-title" class="aside__title">Technical stack</h2>
+          <dl class="stack">
+            <dt>Languages</dt>
+            <dd><ul><li>TypeScript</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Ruby</li><li>Rust</li></ul></dd>
+            <dt>Libraries</dt>
+            <dd><ul><li>React</li><li>Vue</li><li>Svelte</li><li>Solid</li><li>Three.js</li><li>React Three Fiber</li></ul></dd>
+            <dt>Meta-frameworks</dt>
+            <dd><ul><li>TanStack Start</li><li>Next.js</li><li>Astro</li><li>Expo</li></ul></dd>
+            <dt>Back-end</dt>
+            <dd><ul><li>Node.js</li><li>Rails</li><li>Django</li><li>Symfony</li><li>WordPress</li><li>Shopify</li></ul></dd>
+            <dt>Styling</dt>
+            <dd><ul><li>Modern CSS</li><li>CSS Modules</li><li>Tailwind</li><li>StyleX</li><li>shadcn</li><li>Radix</li></ul></dd>
+            <dt>Data</dt>
+            <dd><ul><li>TanStack Query</li><li>GraphQL</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>Cloudflare D1, KV, R2</li></ul></dd>
+            <dt>Infrastructure</dt>
+            <dd><ul><li>Docker</li><li>Kubernetes</li><li>Kafka</li><li>Nginx</li><li>GitHub CI/CD</li><li>Cloudflare Workers</li></ul></dd>
+          </dl>
+        </section>
+
+        <section class="aside__block" aria-labelledby="education-title">
+          <h2 id="education-title" class="aside__title">Education</h2>
+          <ul class="plain">
             <li>
-              Developed a custom Shopify app for infinite options with a live 3D customizer that helped the business
-              ship an entirely new category and gain an edge over competitors. This was developed with the help of
-              Claude and shipped in a month.
+              <strong>Bachelor’s in Computer Engineering</strong>
+              <span>Gujarat Technological University, 2012</span>
+            </li>
+            <li>
+              <strong>Diploma in Computer Engineering</strong>
+              <span>Technical Education Board, 2009</span>
             </li>
           </ul>
-        </article>
+        </section>
 
-        <article>
-          <header>
-            <h3>RoboMama Australia, 2023 – 2024</h3>
-            <h4>Product and Engineering</h4>
-          </header>
-          <ul>
-            <li>Developed an embedded application on ARM and Linux for the burger machines.</li>
-            <li>
-              Developed the web infrastructure for administration, fleet management, and OTA firmware upgrades of the
-              machines.
-            </li>
+        <section class="aside__block" aria-labelledby="outside-title">
+          <h2 id="outside-title" class="aside__title">Outside work</h2>
+          <ul class="plain">
+            <li>Emulating games on my <a href="https://www.ayntec.com/products/ayn-odin-3" target="_blank">Odin 3</a>.</li>
+            <li>Tinkering with <a href="https://imgur.com/a/I7SBsSa" target="_blank">DIY electronics side-projects</a>.</li>
           </ul>
-        </article>
+        </section>
+      </aside>
+    </div>
 
-        <article>
-          <h3>StarOfService France, 2014 – 2023</h3>
-          <h4>Product Design Engineer, 2020 – 2023</h4>
-          <p>
-            Worked with the product, design, and engineering (PDE) team to align them on features, processes, and
-            estimations.
-          </p>
-          <ul>
-            <li>
-              Helped the <abbr title="Product, design, and engineering">PDE</abbr> team learn about the new advancements
-              in web technologies by organizing regular "State of the Platform" updates (2021).
-            </li>
-            <li>
-              Helped the <abbr title="Product, design, and engineering">PDE</abbr> team learn about "perceived
-              performance" and set performance budgets (2021).
-            </li>
-            <li>
-              Helped set up a
-              <a href="https://prism-system-dj3mdp4i1-nayaabkhan.vercel.app" target="_blank">live design system</a> for
-              the rebranding (2022).
-            </li>
-            <li>Set up a culture of user testing through usability sessions and prototype testing (2022).</li>
-          </ul>
-        </article>
+    <footer class="footer">Last updated: Dec 2026</footer>
 
-        <article>
-          <h4>Lead Front-end Developer, 2015 – 2020</h4>
-          <ul>
-            <li>
-              Led and mentored a team of engineers that stayed with us for 5 years which helped stabilize the
-              engineering efforts (2015).
-            </li>
-            <li>Helped the migration from jQuery UI and Angular to React (2015).</li>
-            <li>Led development of an early in-house React framework (2016).</li>
-            <li>Worked together with the platform team to divide the monolith into micro-services (2018).</li>
-            <li>Set up a design system to harmonize the UI and have living documentation (2018).</li>
-            <li>Set Shape Up as the new shipping process and facilitated its adoption (2020).</li>
-          </ul>
-        </article>
-
-        <article>
-          <h4>Full-Stack Developer, 2014 – 2015</h4>
-          <ul>
-            <li>Joined as the company's first and only developer, building its early-stage features (2014).</li>
-            <li>Built features from start to finish, including design, back-end, and front-end (2014).</li>
-            <li>Provided design and UX inputs to the new design team (2015).</li>
-            <li>Helped internationalization of the application (2015).</li>
-            <li>Rewrote and optimized the landing pages to improve the conversion rate from 3% to 9% (2015).</li>
-          </ul>
-        </article>
-
-        <article>
-          <header>
-            <h3>Tata Consultancy Services (for ABN AMRO, Netherlands), 2012 – 2014</h3>
-            <h4>IBM DataStage & Unix Developer</h4>
-          </header>
-
-          <ul>
-            <li>
-              Worked as a developer for the Triple’A portfolio management tool at ABN AMRO Bank, Netherlands.
-              Responsibilities included developing new features for the Triple’A application, mainly Shell scripting and
-              IBM DataStage maps.
-            </li>
-            <li>
-              Was the youngest member of the team ever to be nominated for cross-cultural training and offered onsite in
-              less than a year.
-            </li>
-            <li>
-              Solely designed and shipped a critical RFC for ABN AMRO Bank (Intl.) that processed bulk data pipeline
-              using IBM DataStage which resulted in significant savings on infrastructure for the client.
-            </li>
-          </ul>
-        </article>
-      </section>
-
-      <section id="technical-skills" class="section">
-        <h2>Skills</h2>
-
-        <article>
-          <h3>NextJS & Tanstack Start</h3>
-          <ul>
-            <li>Understand different Data fetching schemes: Server, static with ISR, and client.</li>
-            <li>Set up CSS-in-JS that scales using vanilla-extract and Tailwind.</li>
-            <li>Keep code-base maintainable and fast, where and when required.</li>
-            <li>Next.js 13: Responsible for the upgrade at StarOfService.</li>
-            <li>Set up CI (GitHub Actions) and CD (Vercel) for frequent shipping while keeping quality in check.</li>
-          </ul>
-        </article>
-
-        <article>
-          <h3>GraphQL & Micro-services</h3>
-          <ul>
-            <li>Have built a production chat back-end using GraphQL and Prisma ORM.</li>
-            <li>Understand the nuances and trade-offs of schema-driven and code-driven approaches.</li>
-            <li>Work together with domain experts early.</li>
-            <li>Design schema that is easy to use and hard to misuse, guided by client use cases.</li>
-            <li>Generate API docs¹ from schema annotations.</li>
-            <li>Use Kubernetes and Docker to ship.</li>
-          </ul>
-        </article>
-
-        <article>
-          <h3>Design Systems</h3>
-
-          <ul>
-            <li>Create a living documentation of components.</li>
-            <li>Be a fair liaison between the front-end and design.</li>
-            <li>Have a good understanding of engineering and design to be a good collaborator.</li>
-            <li>Set up and overlook the RFC process to encourage systematic changes to components.</li>
-          </ul>
-        </article>
-
-        <article>
-          <h3>Usability & Research</h3>
-          <ul>
-            <li><strong>Tools:</strong> Sketch and Figma</li>
-            <li>Have developed a <abbr title="'Taste' is the ability to consistently make high-quality qualitative judgements where no objective metric exists. It's hard to create but easy to like and copy.">taste</abbr> for good-design.</li>
-            <li>Prototyping UIs and interactions using Figma.</li>
-            <li>Spin up usability research with scenarios and participant screening.</li>
-          </ul>
-        </article>
-
-        <article>
-          <h3>AI & Productivity</h3>
-          <ul>
-            <li><strong>Tools:</strong> Claude Code, Codex</li>
-            <li>Planning and designing work for token efficiency, ease of review, speed, and low error rates.</li>
-            <li>Focusing on structured AI work rather than one-shotting.</li>
-            <li>Ensuring that learning doesn't get hampered by use of AI.</li>
-          </ul>
-        </article>
-
-        <article>
-          <h3>Growth & Conversion</h3>
-          <ul>
-            <li><strong>Tools:</strong> Clarity, Google Analytics, Mixpanel</li>
-            <li>Read data to find opportunities for improvement.</li>
-            <li>Work with business to set up A/B tests to evaluate hypotheses without disruption.</li>
-          </ul>
-        </article>
-      </section>
-
-      <section>
-        <h2>Technicals</h2>
-
-        <ul>
-          <li><strong>Languages:</strong> HTML, CSS, JavaScript (with TypeScript), Ruby, Rust</li>
-          <li><strong>Back-end:</strong> NodeJS, Rails, Django, Symfony, WordPress, Shopify</li>
-          <li><strong>Libraries:</strong> React, Vue, Svelte, Solid, Three.JS, React Three Fiber</li>
-          <li><strong>Meta-frameworks:</strong> TanStack Start, Astro, Next, Expo</li>
-          <li><strong>Styling:</strong> Modern CSS, CSS Modules, Tailwind, StyleX, Shadcn, Radix</li>
-          <li><strong>Infrastructure:</strong> Docker, Kubernetes, Microservices, Kafka, GitHub CI/CD, Nginx, Cloudflare Workers.</li>
-          <li><strong>Data:</strong> TanStack Query, GraphQL, Redis, MongoDB, PostgreSQL, MySQL, GraphQL, Cloudflare D1, KV, R2</li>
-        </ul>
-      </section>
-
-      <section id="education" class="section">
-        <h2>Education</h2>
-
-        <ol>
-          <li><strong>Bachelor's in Computer Engineering</strong>, Gujarat Technological University, 2012</li>
-          <li><strong>Diploma in Computer Engineering</strong>, Technical Education Board, 2009</li>
-        </ol>
-      </section>
-
-      <section id="hobbies" class="section">
-        <h2>Outside Work</h2>
-
-        <ul>
-          <li>
-            Emulating games on my <a href="https://www.ayntec.com/products/ayn-odin-3" target="_blank">Odin 3</a>.
-          </li>
-          <li>
-            Tinkering with <a href="https://imgur.com/a/I7SBsSa" target="_blank">DIY electronics side-projects</a>.
-          </li>
-        </ul>
-      </section>
-    </main>
-
-    <footer id="footer">Last updated: Dec 2026</footer>
+    <!-- Definitions: native popovers, positioned next to their trigger with CSS anchor positioning -->
+    <div id="def-pde" class="definition" popover>
+      <strong>PDE</strong> — the combined Product, Design and Engineering team.
+    </div>
+    <div id="def-taste" class="definition" popover>
+      <strong>Taste</strong> — the ability to consistently make high-quality qualitative judgements where no objective
+      metric exists. Hard to create, easy to like and copy.
+    </div>
   </body>
-
-  <script src="/script.js"></script>
-</html>
