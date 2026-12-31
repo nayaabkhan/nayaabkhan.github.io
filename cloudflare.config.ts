@@ -8,5 +8,8 @@ export default defineConfig({
     name: "nayaabkhan-github-io",
     compatibilityDate: "2026-12-01",
     compatibilityFlags: ["nodejs_compat"],
+    // The site's only public address. Declaring a domain turns off the
+    // <name>.<subdomain>.workers.dev URL (workersDev defaults to false).
+    domains: ["nayaab.dev"],
   },
 });

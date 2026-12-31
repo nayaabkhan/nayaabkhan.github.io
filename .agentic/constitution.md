@@ -6,7 +6,7 @@ This constitution file should be kept updated with any new decisions.
 
 This project holds the CV of Nayaab Khan.
 
-- Live: https://nayaabkhan-github-io.innovace-studio.workers.dev
+- Live: https://nayaab.dev (Cloudflare custom domain, declared in `cloudflare.config.ts`; the `workers.dev` URL is off)
 - Editor (TinaCMS): `/admin` on the live site
 - https://nayaabkhan.github.io redirects to the live site, keeping the path and `#section`.
 
@@ -14,7 +14,7 @@ This project holds the CV of Nayaab Khan.
 
 1. Readability trumps everything.
 2. No typical AI design tropes, e.g. eyebrows (small kicker labels above headings).
-3. Simple monochromatic theme; information architecture and content come before style.
+3. Simple theme; information architecture and content come before style.
 
 The design is heavily inspired by zed.dev.
 
@@ -33,6 +33,7 @@ The design is heavily inspired by zed.dev.
 - 2026-12-31: All content in one document, `content/cv.json`; the page renders from it, so content edits never touch markup.
 - 2026-12-31: "Last updated" comes from the last commit to `content/cv.json`, not from an edited field.
 - 2026-12-31: The phone number stays on the public site.
+- 2026-12-31: The site lives at https://nayaab.dev only; github.io redirects there and the `workers.dev` URL is disabled.
 
 # Project map
 
@@ -65,6 +66,7 @@ A new content field touches three places together: the schema, `content/cv.json`
   Ask before pushing. Preview builds are off.
 - Tina saves commit to `master` on GitHub, so run `git pull` before working locally.
 - Secrets (`TINA_TOKEN`) live in Cloudflare's build settings, never in the repo. The Tina client ID is public.
+- Build variable `SITE_URL=https://nayaab.dev`. Tina Cloud must list https://nayaab.dev in the project's site URLs for `/admin` login.
 
 # Gotchas
 
