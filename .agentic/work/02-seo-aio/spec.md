@@ -1,6 +1,6 @@
 # 02 — Make the CV SEO and AIO friendly
 
-Roadmap item 3. Status: **built and verified locally; deploy pending**.
+Roadmap item 3. Status: **done (2026-12-31)**.
 
 ## Goal
 
@@ -75,13 +75,14 @@ so edits in Tina flow into search results, AI answers and previews with no extra
       961px to 1920px.
 - [x] Slice 5: `scripts/generate-og.mjs` (satori + resvg) runs before every build (`npm run assets`) and before
       `npm run dev`. `public/og.png` is generated and git-ignored.
-- [ ] Deploy, then check live: head tags, `robots.txt` (no Cloudflare preamble once our file exists), `sitemap.xml`,
-      `llms.txt`, `og.png`, `X-Robots-Tag` on `/admin/`.
+- [x] Deployed (`01b95f0`) and checked live: head tags and JSON-LD, `robots.txt` (served as ours, no Cloudflare
+      preamble), `sitemap.xml`, `llms.txt`, `og.png` (generated on Cloudflare's Linux build machines),
+      `X-Robots-Tag: noindex, nofollow` on `/admin/` only.
 
 ## Things you need to do
 
-- [ ] Send your LinkedIn profile URL.
-- [ ] In Cloudflare → **Security** → **Settings** → **AI Crawler and Agent access policies**: confirm Search, Agent
+- [x] Send your LinkedIn profile URL.
+- [x] In Cloudflare → **Security** → **Settings** → **AI Crawler and Agent access policies**: confirm Search, Agent
       and Training are all set to allow. A *Block* or *Disallow* there would make Cloudflare block those crawlers at
       the edge and override our `robots.txt`.
 - [ ] After launch, optionally submit `https://nayaab.dev/sitemap.xml` in Google Search Console and Bing Webmaster
