@@ -103,6 +103,8 @@ A new content field touches three places together: the schema, `content/cv.json`
   flow and wrapping flex instead. Preview print with DevTools `Page.printToPDF` + `preferCSSPageSize` (the
   `--print-to-pdf` flag ignores `@page` size). Keep the stylesheet link without `media="screen"`.
 - Locally, Browser Run's binding downloads its own Chrome on first use (minutes); `astro preview` emulates it and KV.
+- Browser Run renders with screen media by default (local Chrome uses print); the PDF route must pass
+  `emulateMediaType: "print"`.
 - `content/cv.json` is written by Tina with 2-space JSON and no trailing newline; keep that format in scripted edits.
 
 # Verification

@@ -1,6 +1,6 @@
 # 03 — Make the CV downloadable as a PDF
 
-Roadmap item 5. Status: **slices 1–2 done; deploy pending**.
+Roadmap item 5. Status: **done (2026-12-31)**.
 
 ## Goal
 
@@ -75,7 +75,8 @@ a few seconds. KV's free tier (1,000 writes a day) is far more than one write pe
   `scripts/warm-pdf.mjs` (`npm run warm-pdf`) requests the PDF after deploy, retrying past the rate limit.
 - [~] Slice 3: deploy command set to `npx cf deploy --prebuilt && npm run warm-pdf`; first deploy (`746ea02`)
   provisioned KV and warmed the PDF, but Browser Run rendered with **screen** media (6 pages, nav and gutters),
-  unlike local Chrome. Fixed with `emulateMediaType: "print"`.
+  unlike local Chrome. Fixed with `emulateMediaType: "print"` (`d76f6c8`): the live PDF is the 4-page A4 print
+  version, warmed by the deploy and served from KV in under a second.
 
 ## Things you need to do
 
