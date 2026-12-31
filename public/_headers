@@ -1,0 +1,3 @@
+# The Tina editor must never appear in search results, even if linked from elsewhere.
+/admin/*
+  X-Robots-Tag: noindex, nofollow

@@ -13,3 +13,4 @@ worker-configuration.d.ts
 !.dev.vars.example
 !.env.example
 .cloudflare/
+public/og.png

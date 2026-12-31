@@ -36,6 +36,12 @@ The design is heavily inspired by zed.dev.
 - 2026-12-31: "Last updated" comes from the last commit to `content/cv.json`, not from an edited field.
 - 2026-12-31: The phone number stays on the public site.
 - 2026-12-31: The site lives at https://nayaab.dev only; github.io redirects there and the `workers.dev` URL is disabled.
+- 2026-12-31: Search, AI answers and AI training are all allowed (`Content-Signal: search=yes, ai-input=yes, ai-train=yes`).
+  Cloudflare's AI Crawler and Agent access policies must stay on allow, or Cloudflare blocks crawlers at the edge
+  and prepends its own rules to `robots.txt` (task `02-seo-aio`).
+- 2026-12-31: Profile links (GitHub, LinkedIn) are contact rows; contact links to other sites become schema.org `sameAs`.
+- 2026-12-31: SEO/AIO outputs (meta tags, JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`, `og.png`) are all generated
+  from `content/cv.json` at build time. Never hand-maintain them.
 
 # Project map
 
@@ -47,6 +53,9 @@ The design is heavily inspired by zed.dev.
 | Rich-text rendering | `src/components/rich/` (`RichText`, `BulletList`, `Link`, `Inline`) |
 | Visual-editing route | `src/pages/tina-island/[name].ts`, `src/lib/islands.ts`, `src/lib/data.ts` |
 | Styles, fonts, images | `public/` |
+| SEO and AIO | `src/lib/seo.ts` (JSON-LD), `src/pages/{robots.txt,sitemap.xml,llms.txt}.ts`, `src/lib/cv-markdown.ts` |
+| Preview image | `scripts/generate-og.mjs` → `public/og.png` (generated, git-ignored) |
+| Response headers | `public/_headers` (merged with the Cloudflare adapter's own rules) |
 | Build and hosting config | `astro.config.mjs`, `cloudflare.config.ts`, `scripts/stage-tina-bridge.mjs` |
 | github.io redirect | `github-pages/`, `.github/workflows/github-pages-redirect.yml` |
 
@@ -58,6 +67,8 @@ A new content field touches three places together: the schema, `content/cv.json`
   Agents must run `ASTRO_DEV_BACKGROUND=0 npm run dev`: Astro 7 backgrounds `astro dev` when it detects an agent,
   which makes `tinacms dev` exit and take the local content API (port 4001) down.
 - `npm run build:local`: offline build, no Tina Cloud needed. Output in `.cloudflare/output/v1/workers/default/assets`.
+  Set `SITE_URL=https://nayaab.dev` to get production URLs in canonical tags, the sitemap and `llms.txt`.
+- `npm run assets`: generates `public/og.png` and stages Tina's bridge; part of every build.
 - `npm run build`: production build; needs `TINA_TOKEN`. CI runs it.
 - Cloudflare builds: `npx cf workers scripts search --name nayaabkhan-github-io` gives the Worker's tag, then
   `npx cf builds list --worker <tag>` and `npx cf builds logs <build-uuid>`.
@@ -82,6 +93,9 @@ A new content field touches three places together: the schema, `content/cv.json`
   `scripts/stage-tina-bridge.mjs` first. Keep it in both `build` and `build:local`.
 - `@astrojs/cloudflare` 15 reads `cloudflare.config.ts` and refuses Wrangler config files; don't add `wrangler.jsonc`.
 - npm 11 blocks dependency install scripts; nothing in the build needs them.
+- satori (preview image) adds padding on top of `width: 100%`, pushing content off-centre; cap children's widths
+  instead. It reads `.woff`, not `.woff2`.
+- `content/cv.json` is written by Tina with 2-space JSON and no trailing newline; keep that format in scripted edits.
 
 # Verification
 

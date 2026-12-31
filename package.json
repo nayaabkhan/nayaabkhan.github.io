@@ -3,9 +3,10 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "tinacms dev -c \"astro dev\"",
-    "build": "tinacms build --content=local -c \"node scripts/stage-tina-bridge.mjs && astro build\"",
-    "build:local": "tinacms build --local --skip-cloud-checks -c \"node scripts/stage-tina-bridge.mjs && astro build\"",
+    "dev": "node scripts/generate-og.mjs && tinacms dev -c \"astro dev\"",
+    "build": "tinacms build --content=local -c \"npm run assets && astro build\"",
+    "build:local": "tinacms build --local --skip-cloud-checks -c \"npm run assets && astro build\"",
+    "assets": "node scripts/generate-og.mjs && node scripts/stage-tina-bridge.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "generate-types": "cf workers types",
@@ -19,10 +20,12 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.0",
+    "@resvg/resvg-js": "^2.6.2",
     "@tinacms/cli": "^4.0.7",
     "cf": "^1.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "satori": "^0.67.2",
     "typescript": "^6"
   },
   "engines": {

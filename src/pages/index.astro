@@ -3,9 +3,16 @@ import TinaIsland from "@tinacms/astro/TinaIsland.astro";
 import CvBody from "../components/CvBody.astro";
 import { getCv } from "../lib/data";
 import { islands } from "../lib/islands";
+import { jsonForScript, structuredData } from "../lib/seo";
 
 const { data } = await getCv();
 const cv = data.cv;
+
+const pageUrl = new URL("/", Astro.site).href;
+const ogImage = new URL("/og.png", Astro.site).href;
+const title = cv.meta?.title ?? cv.intro?.name ?? "";
+const description = cv.meta?.description ?? "";
+const jsonLd = jsonForScript(structuredData(cv, pageUrl, __CONTENT_UPDATED__));
 ---
 <!doctype html>
 
@@ -15,8 +22,23 @@ const cv = data.cv;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
 
-    <title>{cv.meta?.title}</title>
-    {cv.meta?.description && <meta name="description" content={cv.meta.description} />}
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={pageUrl} />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="CV as Markdown" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:site_name" content={cv.intro?.name} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={jsonLd} />
 
     <link rel="stylesheet" media="screen" href="styles.css" />
   </head>

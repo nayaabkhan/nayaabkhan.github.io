@@ -30,6 +30,16 @@
       "label": "Phone",
       "value": "8511367421",
       "href": "tel:+918511367421"
+    },
+    {
+      "label": "GitHub",
+      "value": "github.com/nayaabkhan",
+      "href": "https://github.com/nayaabkhan"
+    },
+    {
+      "label": "LinkedIn",
+      "value": "linkedin.com/in/nayaab",
+      "href": "https://www.linkedin.com/in/nayaab/"
     }
   ],
   "about": {
