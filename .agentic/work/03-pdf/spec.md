@@ -73,7 +73,9 @@ a few seconds. KV's free tier (1,000 writes a day) is far more than one write pe
   Tested with `astro preview`: first request rendered a 4-page A4 PDF (175s, nearly all of it the local emulator's
   one-time Chrome download), second request served from KV in 7ms with identical bytes, wrong file name 404.
   `scripts/warm-pdf.mjs` (`npm run warm-pdf`) requests the PDF after deploy, retrying past the rate limit.
-- [ ] Slice 3: set the Workers Builds deploy command to `npx cf deploy --prebuilt && npm run warm-pdf`, push, verify live.
+- [~] Slice 3: deploy command set to `npx cf deploy --prebuilt && npm run warm-pdf`; first deploy (`746ea02`)
+  provisioned KV and warmed the PDF, but Browser Run rendered with **screen** media (6 pages, nav and gutters),
+  unlike local Chrome. Fixed with `emulateMediaType: "print"`.
 
 ## Things you need to do
 

@@ -22,6 +22,7 @@ async function render(pageUrl: string): Promise<ArrayBuffer> {
   const response = await (env as unknown as Bindings).BROWSER.quickAction("pdf", {
     url: pageUrl,
     gotoOptions: { waitUntil: "networkidle0" }, // wait for the web fonts
+    emulateMediaType: "print", // Browser Run renders with screen media by default; the layout lives in @media print
     pdfOptions: { format: "a4", preferCSSPageSize: true, printBackground: false },
   });
   if (!response.ok) throw new Error(`Browser Run responded ${response.status}: ${await response.text()}`);
