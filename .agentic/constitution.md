@@ -40,6 +40,8 @@ The design is heavily inspired by zed.dev.
   Cloudflare's AI Crawler and Agent access policies must stay on allow, or Cloudflare blocks crawlers at the edge
   and prepends its own rules to `robots.txt` (task `02-seo-aio`).
 - 2026-12-31: Profile links (GitHub, LinkedIn) are contact rows; contact links to other sites become schema.org `sameAs`.
+- 2026-12-31: "Download PDF" serves `/Nayaab-Khan-CV.pdf`, rendered by Cloudflare Browser Run from the live page's
+  print stylesheet on first request after a deploy, stored in KV per build, and warmed by the deploy command (task `03-pdf`).
 - 2026-12-31: SEO/AIO outputs (meta tags, JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`, `og.png`) are all generated
   from `content/cv.json` at build time. Never hand-maintain them.
 
@@ -56,6 +58,7 @@ The design is heavily inspired by zed.dev.
 | SEO and AIO | `src/lib/seo.ts` (JSON-LD), `src/pages/{robots.txt,sitemap.xml,llms.txt}.ts`, `src/lib/cv-markdown.ts` |
 | Preview image | `scripts/generate-og.mjs` → `public/og.png` (generated, git-ignored) |
 | Response headers | `public/_headers` (merged with the Cloudflare adapter's own rules) |
+| PDF | `src/pages/[file].pdf.ts`, `src/lib/pdf.ts`, `scripts/warm-pdf.mjs`; print styles at the end of `public/styles.css` |
 | Build and hosting config | `astro.config.mjs`, `cloudflare.config.ts`, `scripts/stage-tina-bridge.mjs` |
 | github.io redirect | `github-pages/`, `.github/workflows/github-pages-redirect.yml` |
 
@@ -75,7 +78,8 @@ A new content field touches three places together: the schema, `content/cv.json`
 
 # Deployment
 
-- **Every push to `master` deploys to production** (Workers Builds: `npm run build`, then `npx cf deploy --prebuilt`).
+- **Every push to `master` deploys to production** (Workers Builds: `npm run build`, then
+  `npx cf deploy --prebuilt && npm run warm-pdf`).
   Ask before pushing. Preview builds are off.
 - Tina saves commit to `master` on GitHub, so run `git pull` before working locally.
 - Secrets (`TINA_TOKEN`) live in Cloudflare's build settings, never in the repo. The Tina client ID is public.
@@ -95,6 +99,10 @@ A new content field touches three places together: the schema, `content/cv.json`
 - npm 11 blocks dependency install scripts; nothing in the build needs them.
 - satori (preview image) adds padding on top of `width: 100%`, pushing content off-centre; cap children's widths
   instead. It reads `.woff`, not `.woff2`.
+- Print: Chrome moves whole grids to the next page and ignores `break-after` inside them; print styles use block
+  flow and wrapping flex instead. Preview print with DevTools `Page.printToPDF` + `preferCSSPageSize` (the
+  `--print-to-pdf` flag ignores `@page` size). Keep the stylesheet link without `media="screen"`.
+- Locally, Browser Run's binding downloads its own Chrome on first use (minutes); `astro preview` emulates it and KV.
 - `content/cv.json` is written by Tina with 2-space JSON and no trailing newline; keep that format in scripted edits.
 
 # Verification

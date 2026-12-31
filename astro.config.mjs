@@ -38,7 +38,11 @@ export default defineConfig({
   session: false,
   integrations: [tina()],
   vite: {
-    define: { __CONTENT_UPDATED__: JSON.stringify(contentLastUpdated()) },
+    define: {
+      __CONTENT_UPDATED__: JSON.stringify(contentLastUpdated()),
+      // Unique per build; keys the stored PDF so each deploy renders a fresh one.
+      __BUILD_ID__: JSON.stringify(`${process.env.WORKERS_CI_COMMIT_SHA ?? "local"}-${Date.now()}`),
+    },
     plugins: [tinaAdminDevRedirect()],
     ssr: { noExternal: ["@tinacms/astro", "@tinacms/bridge"] },
   },

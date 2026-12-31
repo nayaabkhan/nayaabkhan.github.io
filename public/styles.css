@@ -141,6 +141,7 @@ input, button {
 
 .button {
   border: 1px solid color-mix(in oklch, var(--color) 30%, transparent);
+  text-decoration: none; /* also used on links, e.g. "Download PDF" */
   border-radius: 2px;
   padding: 0.5rem;
 
@@ -210,11 +211,11 @@ input, button {
     }
   }
 
-  a {
+  a:not(.button) {
     color: inherit;
   }
 
-  button {
+  .button {
     justify-self: end;
   }
 }
@@ -603,4 +604,196 @@ input, button {
 
 .footer {
   padding: 3rem;
+}
+
+/* --- Print (also what the downloadable PDF is rendered from) --- */
+
+@page {
+  size: A4;
+  margin: 14mm 14mm 16mm;
+}
+
+@media print {
+  /* Paper is light: resolve every light-dark() colour to its light value. */
+  :root {
+    color-scheme: light;
+    --color-parchment: white;
+  }
+
+  html {
+    font-size: 13px;
+    background: white;
+  }
+
+  .section-guttered {
+    display: block;
+  }
+
+  /* Screen-only furniture. After .section-guttered, which the header and mobile nav also carry. */
+  .header,
+  .nav-mobile,
+  .pattern-overlay,
+  .gutter-inline-start,
+  .gutter-inline-end {
+    display: none;
+  }
+
+  .intro-header {
+    min-block-size: 0;
+    padding-block: 2rem;
+  }
+
+  .intro-roles {
+    background: none;
+
+    & > * {
+      display: inline;
+      padding: 0;
+    }
+
+    & > *:not(:last-child)::after {
+      content: ", \00a0";
+    }
+  }
+
+  /* Five contact entries fit two columns of label/value rows. */
+  .intro-contact {
+    grid-template-columns: 1fr 1fr;
+
+    & > * {
+      padding: 0.75rem 1.5rem;
+      grid-template-columns: 6rem 1fr;
+      border: 0;
+    }
+
+    & > *:not(:last-child) {
+      border: 0;
+    }
+  }
+
+  /*
+   * Chrome breaks pages badly inside grids (it moves whole sections and ignores break-after), so sections
+   * and experience entries use normal block flow in print, spaced with margins instead of gaps.
+   */
+  .about, .highlights, .experience, .skills, .technical, .education {
+    display: block;
+    padding: 2rem 1.5rem;
+
+    /*
+     * .rich-text is display: contents, so its own margin does nothing; space its paragraphs instead.
+     * Line boxes are trimmed to the text (text-box), so gaps must exceed the line spacing to read as gaps.
+     */
+    & > * + *,
+    & > * + .rich-text > :first-child,
+    & > .rich-text > * + * {
+      margin-block-start: 2rem;
+    }
+  }
+
+  .experience-timeline > *,
+  .experience-timeline .experience-content,
+  .experience-timeline .experience-header {
+    display: block;
+  }
+
+  .experience-timeline .experience-header > * + *,
+  .experience-timeline .experience-content > * + * {
+    margin-block-start: 0.75rem;
+  }
+
+  .experience, .skills, .technical {
+    padding: 0;
+
+    h2 {
+      padding: 2rem 1.5rem 0;
+    }
+  }
+
+  /*
+   * Card grids don't break across pages in Chrome (the whole grid moves to the next page), so in print the
+   * cards wrap in two flex columns, which Chrome breaks between rows.
+   */
+  .highlight-cards {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 1rem;
+
+    article {
+      flex: 0 0 calc(50% - 0.5rem);
+      background: none;
+      box-shadow: none;
+    }
+
+    blockquote {
+      background: none;
+    }
+  }
+
+  .experience-timeline {
+    header {
+      padding: 1.5rem 1.5rem 0;
+    }
+
+    .experience-content {
+      padding: 1.5rem 0 0.5rem 1.5rem;
+
+      ul li {
+        padding-block: 0.6rem;
+      }
+    }
+  }
+
+  .skill-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0; /* The screen's 1px gap draws dividers; with two 50% cards it would force one per row. */
+    background: none;
+
+    article {
+      flex: 0 0 50%;
+      padding: 1.5rem;
+      gap: 1rem;
+      background: none;
+      border-block-end: 1px solid var(--color-line);
+    }
+  }
+
+  .technical {
+    dt, dd {
+      padding-block: 0.75rem;
+    }
+
+    dt {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .footer {
+    padding: 1.5rem;
+  }
+
+  /* Page breaks: keep small units whole and headings with what follows. */
+  h2, h3, h4,
+  .experience-timeline header,
+  .experience-header {
+    break-after: avoid;
+  }
+
+  .highlight-cards article,
+  .experience-content,
+  .skill-cards article,
+  .technical dt,
+  .technical dd,
+  .education li,
+  .intro,
+  /* Chrome ignores break-after inside grids, so short grid sections are kept whole instead. */
+  .technical,
+  .education {
+    break-inside: avoid;
+  }
+
+  .technical dt {
+    break-after: avoid;
+  }
 }

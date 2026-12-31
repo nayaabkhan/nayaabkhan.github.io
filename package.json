@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "generate-types": "cf workers types",
-    "deploy": "cf deploy"
+    "deploy": "cf deploy",
+    "warm-pdf": "node scripts/warm-pdf.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.1",
