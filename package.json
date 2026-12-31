@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "tinacms dev -c \"astro dev\"",
-    "build": "tinacms build --content=local -c \"astro build\"",
-    "build:local": "tinacms build --local --skip-cloud-checks -c \"astro build\"",
+    "build": "tinacms build --content=local -c \"node scripts/stage-tina-bridge.mjs && astro build\"",
+    "build:local": "tinacms build --local --skip-cloud-checks -c \"node scripts/stage-tina-bridge.mjs && astro build\"",
     "preview": "astro preview",
     "astro": "astro",
     "generate-types": "cf workers types",
@@ -29,4 +29,3 @@
     "node": ">=22.22.0"
   }
 }
-

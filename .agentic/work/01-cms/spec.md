@@ -81,7 +81,12 @@ Each slice ends in a working, deployable site.
      Build settings verified with `cf builds workers get` (look up the tag with `cf workers scripts search --name …`).
    - [x] `SITE_URL` was set without a scheme; `astro.config.mjs` now adds `https://` when missing.
    - [ ] Preview builds (non-`master` branches) use `npx wrangler preview` and have no `TINA_TOKEN`: fix or disable.
-   - [ ] First deploy, then check the live `/admin`: sign in, edit, save, rebuild.
+   - [x] First deploy succeeded (build `40b343fc`). Live page pixel-identical to the original (with the OTA wording).
+     The live `/tina-island/cv` renders from Tina Cloud.
+   - [x] `admin/bridge.js` was missing from the deploy: Tina's integration writes it into Astro's client output after
+     the build, but `@astrojs/cloudflare` 15 deploys from `.cloudflare/output`. `scripts/stage-tina-bridge.mjs` now
+     copies it into `public/admin/` before `astro build`.
+   - [ ] Check the live `/admin`: sign in, edit, save, rebuild.
    Then point `nayaabkhan.github.io` to the new URL.
    *Done when:* editing on the deployed `/admin` creates a commit and the live site updates.
 4. **Automatic "Last updated".** Format the date of the last commit to `content/` as "Month YYYY".
