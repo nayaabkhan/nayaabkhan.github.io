@@ -8,13 +8,13 @@ This project hold the CV of Nayaab Khan.
 
 # Tech Stack
 
-Currently, this is a plain HTML project, handcoded and styled using plain CSS. The design is heavily inspired from zed.dev.
+The page markup and plain CSS were hand-written; the design is heavily inspired from zed.dev.
 
 Decided (2026-12-31, task 01-cms): Astro 7 (static output) with TinaCMS on Tina Cloud for visual editing, hosted on Cloudflare Workers (`@astrojs/cloudflare`, `cloudflare.config.ts`). GitHub Pages was dropped because Tina's Astro visual editor needs one on-demand route. All content lives in `content/cv.json`; the page renders from it, so content edits never touch markup.
 
 # Roadmap
 
-1. Make the CV editable using a Git-based, preferably visual, CMS like TinaCMS. If needed deploy it to Cloudflare for make the CMS editor work.
+1. Make the CV editable using a Git-based, preferably visual, CMS like TinaCMS. If needed deploy it to Cloudflare for make the CMS editor work. **Done 2026-12-31** (see `.agentic/work/01-cms/spec.md`): live at https://nayaabkhan-github-io.innovace-studio.workers.dev, edited at `/admin`; nayaabkhan.github.io redirects there.
   1.1 Page title and subtitle
   1.2 Roles
   1.3 Contact details
