@@ -265,39 +265,59 @@ input, button {
   min-block-size: 48px;
   border-block-end: 1px solid var(--color-line);
   padding-block: 0.5rem;
+  padding-inline: 2rem;
 
   display: flex;
+  row-gap: 1ch;
   flex-wrap: wrap;
   justify-content: center;
   background-color: var(--color-parchment);
   color: var(--color-secondary);
 
   & > * {
-    padding-inline: 1rem;
-    display: grid;
-    place-content: center;
+    &:not(:last-child)::after {
+      content: ", \00a0";
+    }
+
+    @media (width > 60rem) {
+      display: grid;
+      place-content: center;
+      padding-inline: 1rem;
+
+      &:not(:last-child)::after {
+        content: "";
+      }
+    }
   }
 }
 
 .intro-contact {
   display: grid;
-  grid-auto-flow: column;
 
   @media (width > 60rem) {
+    grid-auto-flow: column;
     grid-auto-columns: 1fr;
   }
 
   & > * {
-    padding: 1rem;
+    padding: 1rem 2rem;
     display: grid;
+    grid-template-columns: 1fr 2fr;
     gap: 1rem;
 
     @media (width > 60rem) {
+      display: grid;
+      grid-template-columns: auto;
       padding: 3rem;
     }
 
     &:not(:last-child) {
-      border-inline-end: 1px solid var(--color-line);
+      border-block-end: 1px solid var(--color-line);
+
+      @media (width > 60rem) {
+        border-block-end: 0;
+        border-inline-end: 1px solid var(--color-line);
+      }
     }
   }
 
