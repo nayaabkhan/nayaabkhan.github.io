@@ -9,6 +9,8 @@ This project holds the CV of Nayaab Khan.
 - Live: https://nayaab.dev (Cloudflare custom domain, declared in `cloudflare.config.ts`; the `workers.dev` URL is off)
 - Editor (TinaCMS): `/admin` on the live site
 - https://nayaabkhan.github.io redirects to the live site, keeping the path and `#section`.
+- https://www.nayaab.dev redirects (301) to https://nayaab.dev: a proxied `A www 192.0.2.1` DNS record plus a
+  Cloudflare Redirect Rule (`http*://www.nayaab.dev/*` → `https://nayaab.dev/${2}`), both set in the dashboard, not in the repo.
 
 # Design principles
 
