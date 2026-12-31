@@ -1,0 +1,11 @@
+---
+import { sanitizeHref } from "@tinacms/astro/sanitize";
+
+interface Props {
+  url: string;
+}
+
+const href = sanitizeHref(Astro.props.url);
+const external = /^https?:\/\//.test(href ?? "");
+---
+<a href={href} target={external ? "_blank" : undefined}><slot /></a>

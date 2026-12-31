@@ -1,0 +1,33 @@
+---
+import type { TinaRichTextContent } from "@tinacms/astro/types";
+import RichText from "./RichText.astro";
+
+interface Props {
+  /** A rich-text field holding a bulleted list. */
+  content: TinaRichTextContent | null | undefined;
+  /** `data-tina-field` value, so the list itself is the click-to-edit target. */
+  field?: string;
+}
+
+type Node = { type: string; children?: Node[] };
+
+const { content, field } = Astro.props;
+const root = content as unknown as Node | null | undefined;
+
+// Render the <ul> here rather than through TinaMarkdown so it can carry the
+// click-to-edit marker without a wrapper. Stray paragraphs become bullets too.
+const items = (root?.children ?? []).flatMap((node): Node[][] => {
+  if (node.type === "ul" || node.type === "ol") {
+    return (node.children ?? []).filter((c) => c.type === "li").map((li) => li.children ?? []);
+  }
+  if (node.type === "p") return [[node]];
+  return [];
+});
+---
+{items.length > 0 && (
+  <ul data-tina-field={field || undefined}>
+    {items.map((children) => (
+      <li><RichText content={children as unknown as TinaRichTextContent} inline /></li>
+    ))}
+  </ul>
+)}

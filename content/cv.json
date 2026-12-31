@@ -1,0 +1,286 @@
+{
+  "meta": {
+    "title": "Nayaab Khan / Solving problems with Engineering and AI",
+    "description": "Nayaab Khan: 14+ years of solving problems remotely for teams in Netherlands, France, UK and Australia.",
+    "headerTitle": "CV of Nayaab Khan"
+  },
+  "intro": {
+    "name": "Nayaab Khan",
+    "subtitle": "Solving problems at the intersection of product, design, and engineering",
+    "roles": [
+      "Remote",
+      "Full Stack",
+      "Agentic SDLC",
+      "Individual Contributor",
+      "Leadership",
+      "Usability"
+    ]
+  },
+  "contact": [
+    {
+      "label": "Based in",
+      "value": "India (UTC+5:30)"
+    },
+    {
+      "label": "Email",
+      "value": "khannayaab@gmail.com",
+      "href": "mailto:khannayaab@gmail.com"
+    },
+    {
+      "label": "Phone",
+      "value": "8511367421",
+      "href": "tel:+918511367421"
+    }
+  ],
+  "about": {
+    "heading": "About",
+    "body": "I’ve been making stuff on the internet since 2009. I take business problems and ship working solutions, working directly with the customer from research to launch.\n\nOver a decade of remote work for teams in France, the UK and Australia has made me a [manager of one](https://signalvnoise.com/posts/1430-hire-managers-of-one).\n"
+  },
+  "highlights": {
+    "heading": "Highlights",
+    "intro": "I’ve helped business increase their conversion rates, launch entirely new product categories to get ahead of their competitors.\n",
+    "items": [
+      {
+        "title": "DuctingDirect",
+        "year": "2026",
+        "outcome": "Edge over competition",
+        "body": "Helped the DuctingDirect UK launch a new category, made-to-measure rectangular ducts, through a 3D customizer with unlimited configurations.\n"
+      },
+      {
+        "title": "Vanilla Extract (OSS)",
+        "year": "2022",
+        "outcome": "Faster deployments",
+        "body": "[Fixed](https://github.com/vanilla-extract-css/vanilla-extract/pull/621/changes) a long-running build performance issue for large CSS files in webpack.\n",
+        "quote": {
+          "text": "…we fixed a long running perf issue… So good when open source works 😃",
+          "author": "Matt Jones, maintainer",
+          "date": "Mar 2022",
+          "url": "https://x.com/mattcompiles/status/1504695053079707649"
+        }
+      },
+      {
+        "title": "StarOfService",
+        "year": "2020",
+        "outcome": "Faster shipping process",
+        "body": "Introduced [Shape Up](https://basecamp.com/shapeup) so product, engineering and design could work closer together.\n\nThe new process improved collaboration and helped us iterate on shipping slices faster.\n"
+      },
+      {
+        "title": "StarOfService",
+        "year": "2015",
+        "outcome": "Conversion rate from 3% to 9%",
+        "body": "Helped the business bump the conversion rate from 3% to 9% by fixing website performance and bugs on fragmented Android browsers found via BrowserStack.\n"
+      },
+      {
+        "title": "TCS",
+        "year": "2012",
+        "outcome": "Shorter overnight batch runtimes",
+        "body": "Architected and shipped a critical RFC for ABN AMRO Bank (Intl.) that processed bulk data pipeline using IBM DataStage.\n"
+      }
+    ]
+  },
+  "experience": {
+    "heading": "Experience",
+    "companies": [
+      {
+        "name": "DuctingDirect",
+        "location": "UK",
+        "start": "2024",
+        "end": "2026",
+        "roles": [
+          {
+            "title": "Storefront Design & Engineering",
+            "summary": "Responsible for managing the storefront and improving sales.",
+            "bullets": "* Improved conversion and sales, and made it possible to ship faster, by moving to Shopify.\n* Built a custom Shopify app for infinite options with a live 3D customizer, letting the business launch an entirely new category and gain an edge over competitors. Built with Claude and shipped in a month.\n"
+          }
+        ]
+      },
+      {
+        "name": "RoboMama",
+        "location": "Australia",
+        "start": "2023",
+        "end": "2024",
+        "roles": [
+          {
+            "title": "Product & Engineering",
+            "summary": "Responsible for the embedded app, cloud infrastructure and development, and mobile app.",
+            "bullets": "* Developed an embedded application on ARM and Linux for the burger machines.\n* Built the web infrastructure for administration, fleet management, and over-the-air (OTA) firmware upgrades of the machines.\n"
+          }
+        ]
+      },
+      {
+        "name": "StarOfService",
+        "location": "France",
+        "start": "2014",
+        "end": "2023",
+        "roles": [
+          {
+            "title": "Product Design Engineer",
+            "period": "2020 – 2023",
+            "summary": "Worked with the PDE team to align them on features, processes, and estimations.",
+            "bullets": "* Ran regular “State of the Platform” updates on new web technologies (2021).\n* Taught “perceived performance” and set performance budgets (2021).\n* Helped set up a [live design system](https://prism-system-dj3mdp4i1-nayaabkhan.vercel.app) for the rebranding (2022).\n* Built a culture of user testing through usability sessions and prototype testing (2022).\n"
+          },
+          {
+            "title": "Lead Front-end Developer",
+            "period": "2015 – 2020",
+            "bullets": "* Led and mentored a team of engineers who stayed for 5 years, stabilising engineering (2015).\n* Led the migration from jQuery UI and Angular to React (2015).\n* Led development of an early in-house React framework (2016).\n* Worked with the platform team to split the monolith into micro-services (2018).\n* Set up a design system to harmonise the UI with living documentation (2018).\n* Set Shape Up as the new shipping process and facilitated its adoption (2020).\n"
+          },
+          {
+            "title": "Full-Stack Developer",
+            "period": "2014 – 2015",
+            "bullets": "* Joined as the company’s first and only developer, building its early-stage features.\n* Built features end to end: design, back-end, and front-end.\n* Provided design and UX input to the new design team, and helped internationalise the app.\n* Rewrote and optimised the landing pages, lifting conversion from 3% to 9%.\n"
+          }
+        ]
+      },
+      {
+        "name": "Tata Consultancy Services",
+        "location": "for ABN AMRO, Netherlands",
+        "start": "2012",
+        "end": "2014",
+        "roles": [
+          {
+            "title": "IBM DataStage & Unix Developer",
+            "bullets": "* Developed features for the Triple’A portfolio management tool, mainly shell scripting and IBM DataStage maps.\n* Youngest team member ever nominated for cross-cultural training and offered onsite in under a year.\n* Solely designed and shipped a critical RFC for a bulk data pipeline, saving the client significant infrastructure costs.\n"
+          }
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "heading": "Skills",
+    "cards": [
+      {
+        "title": "Next.js & TanStack Start",
+        "bullets": "* Data fetching trade-offs: server, static with ISR, and client.\n* CSS that scales with vanilla-extract and Tailwind.\n* Keep codebases maintainable and fast, where and when it matters.\n* Led the Next.js 13 upgrade at StarOfService.\n* CI (GitHub Actions) and CD (Vercel) for frequent, quality-checked shipping.\n"
+      },
+      {
+        "title": "GraphQL & Micro-services",
+        "bullets": "* Built a production chat back-end with GraphQL and Prisma.\n* Know the trade-offs of schema-driven and code-driven approaches.\n* Design schemas that are easy to use and hard to misuse, guided by client use cases.\n* Work with domain experts early; generate API docs from schema annotations.\n* Ship with Docker and Kubernetes.\n"
+      },
+      {
+        "title": "Design Systems",
+        "bullets": "* Living documentation of components.\n* A fair liaison between front-end and design.\n* Enough engineering and design depth to collaborate well with both.\n* Run the RFC process for systematic component changes.\n"
+      },
+      {
+        "title": "Usability & Research",
+        "bullets": "* A developed taste for good design.\n* Prototype UIs and interactions in Figma.\n* Run usability research with scenarios and participant screening.\n",
+        "tools": [
+          "Figma",
+          "Sketch"
+        ]
+      },
+      {
+        "title": "AI & Productivity",
+        "bullets": "* Plan work for token efficiency, ease of review, speed, and low error rates.\n* Structured AI work over one-shotting.\n* Make sure learning isn’t hampered by AI use.\n",
+        "tools": [
+          "Claude Code",
+          "Codex"
+        ]
+      },
+      {
+        "title": "Growth & Conversion",
+        "bullets": "* Read data to find opportunities for improvement.\n* Set up A/B tests with the business to evaluate hypotheses without disruption.\n",
+        "tools": [
+          "Clarity",
+          "Google Analytics",
+          "Mixpanel"
+        ]
+      }
+    ]
+  },
+  "technical": {
+    "heading": "Technical",
+    "groups": [
+      {
+        "label": "Languages",
+        "items": [
+          "TypeScript",
+          "JavaScript",
+          "HTML",
+          "CSS",
+          "Ruby",
+          "Rust"
+        ]
+      },
+      {
+        "label": "Libraries",
+        "items": [
+          "React",
+          "Vue",
+          "Svelte",
+          "Solid",
+          "Three.js",
+          "React Three Fiber"
+        ]
+      },
+      {
+        "label": "Meta-frameworks",
+        "items": [
+          "TanStack Start",
+          "Next.js",
+          "Astro",
+          "Expo"
+        ]
+      },
+      {
+        "label": "Back-end",
+        "items": [
+          "Node.js",
+          "Rails",
+          "Django",
+          "Symfony",
+          "WordPress",
+          "Shopify"
+        ]
+      },
+      {
+        "label": "Styling",
+        "items": [
+          "Modern CSS",
+          "CSS Modules",
+          "Tailwind",
+          "StyleX",
+          "shadcn",
+          "Radix"
+        ]
+      },
+      {
+        "label": "Data",
+        "items": [
+          "TanStack Query",
+          "GraphQL",
+          "PostgreSQL",
+          "MySQL",
+          "MongoDB",
+          "Redis",
+          "Cloudflare D1, KV, R2"
+        ]
+      },
+      {
+        "label": "Infrastructure",
+        "items": [
+          "Docker",
+          "Kubernetes",
+          "Kafka",
+          "Nginx",
+          "GitHub CI/CD",
+          "Cloudflare Workers"
+        ]
+      }
+    ]
+  },
+  "education": {
+    "heading": "Education",
+    "items": [
+      {
+        "qualification": "Bachelor’s in Computer Engineering",
+        "institution": "Gujarat Technological University",
+        "year": "2012"
+      },
+      {
+        "qualification": "Diploma in Computer Engineering",
+        "institution": "Technical Education Board",
+        "year": "2009"
+      }
+    ]
+  }
+}

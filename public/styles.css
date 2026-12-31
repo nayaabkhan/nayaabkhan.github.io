@@ -103,6 +103,11 @@ input, button {
 
 /* --- */
 
+/* Wrappers that exist only for the CMS (editable regions, rich text); they take no part in layout. */
+.cv-island, .rich-text {
+  display: contents;
+}
+
 .section-guttered {
   --gutter-size: 1rem;
   --max-column-size: 70rem;
@@ -177,6 +182,7 @@ input, button {
 
 .header {
   position: sticky;
+  z-index: 1;
   top: 0;
   background-color: var(--color-parchment);
   font-size: 0.875rem;
@@ -238,7 +244,6 @@ input, button {
 
 .intro {
   position: relative;
-  z-index: -1;
 }
 
 .intro-header {
@@ -344,7 +349,7 @@ input, button {
     font-size: 2rem;
   }
 
-  & > p {
+  & > p, & > .rich-text > p {
     max-inline-size: 50ch;
     line-height: 1.6;
   }

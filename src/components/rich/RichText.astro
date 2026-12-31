@@ -1,0 +1,20 @@
+---
+import TinaMarkdown from "@tinacms/astro/TinaMarkdown.astro";
+import type { CustomComponentsMap, TinaRichTextContent } from "@tinacms/astro/types";
+import Inline from "./Inline.astro";
+import Link from "./Link.astro";
+
+interface Props {
+  content: TinaRichTextContent | null | undefined;
+  /** Drop the paragraph wrapper, for single-line contexts such as list items. */
+  inline?: boolean;
+}
+
+const { content, inline = false } = Astro.props;
+const components: CustomComponentsMap = {
+  a: Link,
+  // List-item content (`lic`) renders as a <div> by default; inline drops it like <p>.
+  ...(inline ? { p: Inline, lic: Inline } : {}),
+} as CustomComponentsMap;
+---
+{content && <TinaMarkdown content={content} components={components} />}

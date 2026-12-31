@@ -1,0 +1,257 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import type { Cv } from "../lib/data";
+import BulletList from "./rich/BulletList.astro";
+import RichText from "./rich/RichText.astro";
+
+interface Props {
+  cv: Cv | undefined;
+}
+
+const { cv } = Astro.props;
+
+// Section anchors are fixed; their labels follow the editable headings.
+const sections = cv
+  ? [
+      { id: "about", data: cv.about },
+      { id: "highlights", data: cv.highlights },
+      { id: "experience", data: cv.experience },
+      { id: "skills", data: cv.skills },
+      { id: "technical", data: cv.technical },
+      { id: "education", data: cv.education },
+    ].filter((s) => s.data?.heading)
+  : [];
+---
+{cv && (
+  <>
+    <header class="header section-guttered">
+      <span class="gutter-inline-start"></span>
+      <nav>
+        <h1 class="header-title" data-tina-field={tinaField(cv.meta, "headerTitle")}>{cv.meta?.headerTitle}</h1>
+
+        <ol>
+          {sections.map((s) => <li><a href={`#${s.id}`}>{s.data?.heading}</a></li>)}
+        </ol>
+
+        <button type="button" class="button secondary">Download PDF</button>
+      </nav>
+      <span class="gutter-inline-end"></span>
+    </header>
+
+    <main>
+      <section class="nav-mobile section-guttered">
+        <span class="gutter-inline-start"></span>
+        <ol>
+          {sections.map((s) => <li><a href={`#${s.id}`}>{s.data?.heading}</a></li>)}
+        </ol>
+        <span class="gutter-inline-end"></span>
+      </section>
+
+      <section class="section-guttered">
+        <span class="gutter-inline-start"></span>
+
+        <div class="intro">
+          <svg aria-hidden="true" class="pattern-overlay">
+            <defs>
+              <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse" x="-1" y="-1">
+                <line x1="0.4" y1="8" x2="0.4" y2="0.4" />
+                <line x1="0.4" y1="0.4" x2="8" y2="0.4" />
+              </pattern>
+            </defs>
+
+            <rect width="100%" height="100%" stroke-width="0" fill="url(#grid)"></rect>
+          </svg>
+
+          <div class="intro-header">
+            <h1 class="intro-title" data-tina-field={tinaField(cv.intro, "name")}>{cv.intro?.name}</h1>
+            {cv.intro?.subtitle && <p data-tina-field={tinaField(cv.intro, "subtitle")}>{cv.intro.subtitle}</p>}
+          </div>
+
+          <ol class="intro-roles" data-tina-field={tinaField(cv.intro, "roles")}>
+            {cv.intro?.roles?.map((role) => <li>{role}</li>)}
+          </ol>
+
+          <dl class="intro-contact">
+            {cv.contact?.map((item) => item && (
+              <div data-tina-field={tinaField(item)}>
+                <dt>{item.label}</dt>
+                <dd>{item.href ? <a href={item.href}>{item.value}</a> : item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <span class="gutter-inline-end"></span>
+      </section>
+
+      {cv.about && (
+        <section id="about" class="section-guttered">
+          <span class="gutter-inline-start"></span>
+          <div class="about">
+            <h2 data-tina-field={tinaField(cv.about, "heading")}>{cv.about.heading}</h2>
+
+            <div class="rich-text" data-tina-field={tinaField(cv.about, "body")}>
+              <RichText content={cv.about.body} />
+            </div>
+          </div>
+          <span class="gutter-inline-end"></span>
+        </section>
+      )}
+
+      {cv.highlights && (
+        <section id="highlights" class="section-guttered">
+          <span class="gutter-inline-start"></span>
+
+          <div class="highlights">
+            <h2 data-tina-field={tinaField(cv.highlights, "heading")}>{cv.highlights.heading}</h2>
+
+            <div class="rich-text" data-tina-field={tinaField(cv.highlights, "intro")}>
+              <RichText content={cv.highlights.intro} />
+            </div>
+
+            <div class="highlight-cards">
+              {cv.highlights.items?.map((item) => item && (
+                <article data-tina-field={tinaField(item)}>
+                  <h3>{[item.title, item.year].filter(Boolean).join(" ")}</h3>
+                  {item.outcome && <em>{item.outcome}</em>}
+
+                  <div class="rich-text">
+                    <RichText content={item.body} />
+                  </div>
+
+                  {item.quote?.text && (
+                    <blockquote>
+                      <p>“{item.quote.text}”</p>
+                      <p>
+                        {item.quote.author}
+                        {item.quote.date && (
+                          <>
+                            {" · "}
+                            {item.quote.url ? <a href={item.quote.url} target="_blank">{item.quote.date}</a> : item.quote.date}
+                          </>
+                        )}
+                      </p>
+                    </blockquote>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+          <span class="gutter-inline-end"></span>
+        </section>
+      )}
+
+      {cv.experience && (
+        <section id="experience" class="section-guttered">
+          <span class="gutter-inline-start"></span>
+          <div class="experience">
+            <h2 data-tina-field={tinaField(cv.experience, "heading")}>{cv.experience.heading}</h2>
+
+            <ol class="experience-timeline">
+              {cv.experience.companies?.map((company) => {
+                if (!company) return null;
+                const roles = (company.roles ?? []).filter((r) => r != null);
+                const roleBlocks = roles.map((role) => (
+                  <div class="experience-content" data-tina-field={tinaField(role)}>
+                    <div class="experience-header">
+                      <h4>
+                        {role.title}
+                        {role.period && <> <span class="experience-period">{role.period}</span></>}
+                      </h4>
+                      {role.summary && <p>{role.summary}</p>}
+                    </div>
+
+                    <BulletList content={role.bullets} field={tinaField(role, "bullets")} />
+                  </div>
+                ));
+
+                return (
+                  <li data-tina-field={tinaField(company)}>
+                    <header>
+                      <h3>
+                        {company.name}
+                        {company.location && <> <span>{company.location}</span></>}
+                      </h3>
+                      <span class="experience-period"><time>{company.start}</time> – <time>{company.end}</time></span>
+                    </header>
+
+                    {roleBlocks.length > 1 ? <div>{roleBlocks}</div> : roleBlocks}
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+          <span class="gutter-inline-end"></span>
+        </section>
+      )}
+
+      {cv.skills && (
+        <section id="skills" class="section-guttered">
+          <span class="gutter-inline-start"></span>
+          <div class="skills">
+            <h2 data-tina-field={tinaField(cv.skills, "heading")}>{cv.skills.heading}</h2>
+
+            <div class="skill-cards">
+              {cv.skills.cards?.map((card) => card && (
+                <article data-tina-field={tinaField(card)}>
+                  <h3>{card.title}</h3>
+                  <BulletList content={card.bullets} field={tinaField(card, "bullets")} />
+                  {card.tools && card.tools.length > 0 && <p>{card.tools.join(" · ")}</p>}
+                </article>
+              ))}
+            </div>
+          </div>
+          <span class="gutter-inline-end"></span>
+        </section>
+      )}
+
+      {cv.technical && (
+        <section id="technical" class="section-guttered">
+          <span class="gutter-inline-start"></span>
+
+          <div class="technical">
+            <h2 data-tina-field={tinaField(cv.technical, "heading")}>{cv.technical.heading}</h2>
+            <dl>
+              {cv.technical.groups?.map((group) => group && (
+                <>
+                  <dt data-tina-field={tinaField(group, "label")}>{group.label}</dt>
+                  <dd data-tina-field={tinaField(group, "items")}>
+                    <ul>
+                      {group.items?.map((item) => <li>{item}</li>)}
+                    </ul>
+                  </dd>
+                </>
+              ))}
+            </dl>
+          </div>
+          <span class="gutter-inline-end"></span>
+        </section>
+      )}
+
+      {cv.education && (
+        <section id="education" class="section-guttered">
+          <span class="gutter-inline-start"></span>
+          <div class="education">
+            <h2 data-tina-field={tinaField(cv.education, "heading")}>{cv.education.heading}</h2>
+
+            <ol>
+              {cv.education.items?.map((item) => item && (
+                <li data-tina-field={tinaField(item)}>
+                  <strong>{item.qualification}</strong>{" "}
+                  <span>{[item.institution, item.year].filter(Boolean).join(", ")}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <span class="gutter-inline-end"></span>
+        </section>
+      )}
+    </main>
+
+    <footer class="section-guttered">
+      <span class="gutter-inline-start"></span>
+      <div class="footer">Last updated December 2026</div>
+      <span class="gutter-inline-end"></span>
+    </footer>
+  </>
+)}
