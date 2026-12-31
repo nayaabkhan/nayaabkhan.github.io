@@ -212,9 +212,7 @@
         "label": "Libraries",
         "items": [
           "React",
-          "Vue",
           "Svelte",
-          "Solid",
           "Three.js",
           "React Three Fiber"
         ]
@@ -267,10 +265,12 @@
         "items": [
           "Docker",
           "Kubernetes",
-          "Kafka",
-          "Nginx",
+          "Cloudflare",
+          "AWS",
+          "Azure",
           "GitHub CI/CD",
-          "Cloudflare Workers"
+          "Nginx",
+          "Kafka"
         ]
       }
     ]
