@@ -1,6 +1,6 @@
 # 01 — Make the CV editable with TinaCMS
 
-Roadmap item 1. Status: **slice 2 done (verified locally); slice 3 next**. Tina Cloud client ID: `1ba88d0f-e144-4ae7-b87f-3d9cacd2caa5` (public).
+Roadmap item 1. Status: **slices 1–3 done; slice 4 (automatic "Last updated") next**. Tina Cloud client ID: `1ba88d0f-e144-4ae7-b87f-3d9cacd2caa5` (public).
 
 ## Goal
 
@@ -80,13 +80,15 @@ Each slice ends in a working, deployable site.
    - [x] Worker `nayaabkhan-github-io` created by Nayaab, at https://nayaabkhan-github-io.innovace-studio.workers.dev.
      Build settings verified with `cf builds workers get` (look up the tag with `cf workers scripts search --name …`).
    - [x] `SITE_URL` was set without a scheme; `astro.config.mjs` now adds `https://` when missing.
-   - [ ] Preview builds (non-`master` branches) use `npx wrangler preview` and have no `TINA_TOKEN`: fix or disable.
+   - [x] Preview builds disabled (`cf builds workers edit <tag> --previews-enabled=false`); we deploy from `master` only.
    - [x] First deploy succeeded (build `40b343fc`). Live page pixel-identical to the original (with the OTA wording).
      The live `/tina-island/cv` renders from Tina Cloud.
    - [x] `admin/bridge.js` was missing from the deploy: Tina's integration writes it into Astro's client output after
      the build, but `@astrojs/cloudflare` 15 deploys from `.cloudflare/output`. `scripts/stage-tina-bridge.mjs` now
      copies it into `public/admin/` before `astro build`.
-   - [ ] Check the live `/admin`: sign in, edit, save, rebuild.
+   - [x] Live `/admin` checked by Nayaab: sign in, edit, save, rebuild all work.
+   - [x] `nayaabkhan.github.io` redirects to the new URL (keeps path and `#section`): `github-pages/` deployed by
+     `.github/workflows/github-pages-redirect.yml`.
    Then point `nayaabkhan.github.io` to the new URL.
    *Done when:* editing on the deployed `/admin` creates a commit and the live site updates.
 4. **Automatic "Last updated".** Format the date of the last commit to `content/` as "Month YYYY".
@@ -99,7 +101,7 @@ Each slice ends in a working, deployable site.
 - [x] Connect the repo with Workers Builds.
 - [x] Add the Tina read-only token as the Cloudflare secret `TINA_TOKEN`.
 - [x] URL: `nayaabkhan-github-io.innovace-studio.workers.dev`.
-- [ ] Add that URL to the Tina Cloud project's site URLs.
+- [x] Add that URL to the Tina Cloud project's site URLs.
 
 ## Existing bugs (fixed 2026-12-31, before slice 1)
 
@@ -110,4 +112,4 @@ Each slice ends in a working, deployable site.
 
 ## Open questions
 
-- Phone: keep it on the public site?
+None. Phone number stays on the public site (decided 2026-12-31).
