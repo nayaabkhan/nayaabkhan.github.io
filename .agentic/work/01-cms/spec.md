@@ -1,6 +1,6 @@
 # 01 — Make the CV editable with TinaCMS
 
-Roadmap item 1. Status: **slices 1–3 done; slice 4 (automatic "Last updated") next**. Tina Cloud client ID: `1ba88d0f-e144-4ae7-b87f-3d9cacd2caa5` (public).
+Roadmap item 1. Status: **done (2026-12-31)**. Tina Cloud client ID: `1ba88d0f-e144-4ae7-b87f-3d9cacd2caa5` (public).
 
 ## Goal
 
@@ -93,6 +93,11 @@ Each slice ends in a working, deployable site.
    *Done when:* editing on the deployed `/admin` creates a commit and the live site updates.
 4. **Automatic "Last updated".** Format the date of the last commit to `content/` as "Month YYYY".
    *Done when:* a content commit changes the footer on the next deploy.
+   - [x] `astro.config.mjs` reads `git log -1 --format=%cI -- content/cv.json` (in Node; pages prerender in workerd,
+     which can't run git) and passes it as `__CONTENT_UPDATED__`. Falls back to the build date without git.
+   - [x] Shallow CI clones: a depth-1 clone wrongly reports HEAD's date for every file, so the config runs
+     `git fetch --unshallow` first. Tested on a depth-1 clone.
+   - [x] Footer renders `Last updated <time datetime="YYYY-MM-DD">Month YYYY</time>`, in India time.
 
 ## Things you need to do (cannot be automated)
 

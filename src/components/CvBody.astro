@@ -10,6 +10,12 @@ interface Props {
 
 const { cv } = Astro.props;
 
+// Dates are shown in India time, where the CV's owner works.
+const updated = new Date(__CONTENT_UPDATED__);
+const timeZone = "Asia/Kolkata";
+const updatedLabel = updated.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone });
+const updatedIso = updated.toLocaleDateString("en-CA", { timeZone }); // YYYY-MM-DD
+
 // Section anchors are fixed; their labels follow the editable headings.
 const sections = cv
   ? [
@@ -250,7 +256,7 @@ const sections = cv
 
     <footer class="section-guttered">
       <span class="gutter-inline-start"></span>
-      <div class="footer">Last updated December 2026</div>
+      <div class="footer">Last updated <time datetime={updatedIso}>{updatedLabel}</time></div>
       <span class="gutter-inline-end"></span>
     </footer>
   </>
