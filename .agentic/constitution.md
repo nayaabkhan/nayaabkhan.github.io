@@ -4,17 +4,89 @@ This constitution file should be kept updated with any new decisions.
 
 # Project
 
-This project hold the CV of Nayaab Khan.
+This project holds the CV of Nayaab Khan.
 
-# Tech Stack
+- Live: https://nayaabkhan-github-io.innovace-studio.workers.dev
+- Editor (TinaCMS): `/admin` on the live site
+- https://nayaabkhan.github.io redirects to the live site, keeping the path and `#section`.
 
-The page markup and plain CSS were hand-written; the design is heavily inspired from zed.dev.
+# Design principles
 
-Decided (2026-12-31, task 01-cms): Astro 7 (static output) with TinaCMS on Tina Cloud for visual editing, hosted on Cloudflare Workers (`@astrojs/cloudflare`, `cloudflare.config.ts`). GitHub Pages was dropped because Tina's Astro visual editor needs one on-demand route. All content lives in `content/cv.json`; the page renders from it, so content edits never touch markup.
+1. Readability trumps everything.
+2. No typical AI design tropes, e.g. eyebrows (small kicker labels above headings).
+3. Simple monochromatic theme; information architecture and content come before style.
+
+The design is heavily inspired by zed.dev.
+
+# Tech stack
+
+- **Astro 7**, static output. Pages are prerendered.
+- **TinaCMS** on Tina Cloud for visual editing. Content is stored in Git; every save in the editor is a commit on `master`.
+- **Cloudflare Workers** hosting (`@astrojs/cloudflare`, `cloudflare.config.ts`), built and deployed by Workers Builds.
+- **Plain CSS** in `public/styles.css`, originally hand-written. No CSS framework.
+
+## Decisions
+
+- 2026-12-31: Astro + TinaCMS (Tina Cloud) for a Git-based visual editor (task `01-cms`).
+- 2026-12-31: Cloudflare Workers instead of GitHub Pages. Tina's Astro visual editor needs one on-demand route
+  (`/tina-island`) to re-render sections with unsaved edits, and GitHub Pages is static-only.
+- 2026-12-31: All content in one document, `content/cv.json`; the page renders from it, so content edits never touch markup.
+- 2026-12-31: "Last updated" comes from the last commit to `content/cv.json`, not from an edited field.
+- 2026-12-31: The phone number stays on the public site.
+
+# Project map
+
+| What | Where |
+| --- | --- |
+| Content | `content/cv.json` |
+| Content schema | `tina/collections/cv.ts`, `tina/config.ts` |
+| Page and rendering | `src/pages/index.astro`, `src/components/CvBody.astro` |
+| Rich-text rendering | `src/components/rich/` (`RichText`, `BulletList`, `Link`, `Inline`) |
+| Visual-editing route | `src/pages/tina-island/[name].ts`, `src/lib/islands.ts`, `src/lib/data.ts` |
+| Styles, fonts, images | `public/` |
+| Build and hosting config | `astro.config.mjs`, `cloudflare.config.ts`, `scripts/stage-tina-bridge.mjs` |
+| github.io redirect | `github-pages/`, `.github/workflows/github-pages-redirect.yml` |
+
+A new content field touches three places together: the schema, `content/cv.json` and `CvBody.astro`.
+
+# Commands
+
+- `npm run dev`: site at http://localhost:4321, editor at http://localhost:4321/admin/.
+  Agents must run `ASTRO_DEV_BACKGROUND=0 npm run dev`: Astro 7 backgrounds `astro dev` when it detects an agent,
+  which makes `tinacms dev` exit and take the local content API (port 4001) down.
+- `npm run build:local`: offline build, no Tina Cloud needed. Output in `.cloudflare/output/v1/workers/default/assets`.
+- `npm run build`: production build; needs `TINA_TOKEN`. CI runs it.
+- Cloudflare builds: `npx cf workers scripts search --name nayaabkhan-github-io` gives the Worker's tag, then
+  `npx cf builds list --worker <tag>` and `npx cf builds logs <build-uuid>`.
+
+# Deployment
+
+- **Every push to `master` deploys to production** (Workers Builds: `npm run build`, then `npx cf deploy --prebuilt`).
+  Ask before pushing. Preview builds are off.
+- Tina saves commit to `master` on GitHub, so run `git pull` before working locally.
+- Secrets (`TINA_TOKEN`) live in Cloudflare's build settings, never in the repo. The Tina client ID is public.
+
+# Gotchas
+
+- Tina's editor shows nothing for a `rich-text` field with `list: true`. Bullet lists are one rich-text field holding a
+  Markdown list, rendered by `BulletList.astro`.
+- `compressHTML` (on) removes whitespace that contains a line break between inline elements. Write meaningful spaces
+  explicitly, e.g. `{" "}`.
+- Wrappers that exist only for the CMS (`.cv-island`, `.rich-text`) use `display: contents`. CSS child selectors
+  (`> p`) must look through them, and Tina can't outline them for click-to-edit; put `data-tina-field` on a real box.
+- Tina's integration writes `admin/bridge.js` where the Cloudflare adapter doesn't deploy from; the build scripts run
+  `scripts/stage-tina-bridge.mjs` first. Keep it in both `build` and `build:local`.
+- `@astrojs/cloudflare` 15 reads `cloudflare.config.ts` and refuses Wrangler config files; don't add `wrangler.jsonc`.
+- npm 11 blocks dependency install scripts; nothing in the build needs them.
+
+# Verification
+
+Any change that shouldn't alter the page's look gets a pixel comparison against the previous build: headless Chrome
+screenshots at 1280px, 800px and 390px wide, compared byte for byte. Investigate every difference.
 
 # Roadmap
 
-1. Make the CV editable using a Git-based, preferably visual, CMS like TinaCMS. If needed deploy it to Cloudflare for make the CMS editor work. **Done 2026-12-31** (see `.agentic/work/01-cms/spec.md`): live at https://nayaabkhan-github-io.innovace-studio.workers.dev, edited at `/admin`; nayaabkhan.github.io redirects there.
+1. Make the CV editable using a Git-based, preferably visual, CMS like TinaCMS. If needed deploy it to Cloudflare for make the CMS editor work. **Done 2026-12-31** (see `.agentic/work/01-cms/spec.md`).
   1.1 Page title and subtitle
   1.2 Roles
   1.3 Contact details
