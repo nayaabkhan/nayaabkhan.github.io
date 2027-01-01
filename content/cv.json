@@ -273,7 +273,8 @@
           "Azure",
           "GitHub CI/CD",
           "Nginx",
-          "Kafka"
+          "Kafka",
+          "Vercel"
         ]
       }
     ]
