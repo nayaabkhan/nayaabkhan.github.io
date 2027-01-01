@@ -80,7 +80,7 @@
         "title": "TCS",
         "year": "2012",
         "outcome": "Shorter overnight batch runtimes",
-        "body": "Architected and shipped a critical RFC for ABN AMRO Bank (Intl.) that processed bulk data pipeline using IBM DataStage.\n"
+        "body": "Architected and shipped a critical RFC for ABN AMRO Bank that processed bulk data pipeline using IBM DataStage and Bash scripts.\n"
       }
     ]
   },
