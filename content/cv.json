@@ -212,12 +212,12 @@
         "label": "Libraries",
         "items": [
           "React",
+          "Angular",
           "Svelte",
           "Three.js",
           "React Three Fiber",
           "Drizzle ORM",
-          "Prisma ORM",
-          "Angular"
+          "Prisma ORM"
         ]
       },
       {
