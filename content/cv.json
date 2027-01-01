@@ -108,8 +108,8 @@
         "roles": [
           {
             "title": "Product & Engineering",
-            "summary": "Responsible for the embedded app, cloud infrastructure and development, and mobile app.",
-            "bullets": "* Developed an embedded application on ARM and Linux for the burger machines.\n* Built the web infrastructure for administration, fleet management, and over-the-air (OTA) firmware upgrades of the machines.\n"
+            "summary": "Responsible for the embedded firmware, cloud app & infrastructure, and the mobile app.",
+            "bullets": "* Developed the firmware that interfaced with the hardware for making burgers.\n* Built the web infrastructure for administration, fleet management, and over-the-air (OTA) firmware upgrades of the machines.\n* Built the mobile app for the administration and on-premise staff users.\n"
           }
         ]
       },
