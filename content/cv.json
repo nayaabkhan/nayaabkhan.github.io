@@ -95,7 +95,7 @@
         "roles": [
           {
             "title": "Storefront Design & Engineering",
-            "summary": "Responsible for managing the storefront and improving sales.",
+            "summary": "Responsible for managing the storefront, shipping improvements, and improving sales and buyer experience.",
             "bullets": "* Owned the whole migration project from WooCommerce to Shopify including inventory, orders, and the theme.\n* Improved buyer satisfaction by developed a bespoke theme with performance and accessibility in mind.\n* Architected and built a custom Shopify app for bypassing the variant limits on Shopify which included a live 3D customizer, letting the business launch an entirely new category and gain an edge over competitors. Built with agentic SDLC and shipped in a month.\n"
           }
         ]
