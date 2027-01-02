@@ -3,6 +3,7 @@ import { tinaField } from "@tinacms/astro/tina-field";
 import type { Cv } from "../lib/data";
 import { pdfFileName, pdfPath } from "../lib/pdf";
 import { formatUpdated } from "../lib/updated";
+import Section from "./layout/Section.astro";
 import BulletList from "./rich/BulletList.astro";
 import RichText from "./rich/RichText.astro";
 
@@ -28,8 +29,7 @@ const sections = cv
 ---
 {cv && (
   <>
-    <header class="header section-guttered">
-      <span class="gutter-inline-start"></span>
+    <Section as="header" class="header">
       <nav>
         <p class="header-title" data-tina-field={tinaField(cv.meta, "headerTitle")}>{cv.meta?.headerTitle}</p>
 
@@ -39,21 +39,16 @@ const sections = cv
 
         <a class="button secondary" href={pdfPath} download={pdfFileName}>Download PDF</a>
       </nav>
-      <span class="gutter-inline-end"></span>
-    </header>
+    </Section>
 
     <main>
-      <section class="nav-mobile section-guttered">
-        <span class="gutter-inline-start"></span>
+      <Section class="nav-mobile">
         <ol>
           {sections.map((s) => <li><a href={`#${s.id}`}>{s.data?.heading}</a></li>)}
         </ol>
-        <span class="gutter-inline-end"></span>
-      </section>
+      </Section>
 
-      <section class="section-guttered">
-        <span class="gutter-inline-start"></span>
-
+      <Section>
         <div class="intro">
           <svg aria-hidden="true" class="pattern-overlay">
             <defs>
@@ -85,12 +80,10 @@ const sections = cv
           </dl>
         </div>
 
-        <span class="gutter-inline-end"></span>
-      </section>
+      </Section>
 
       {cv.about && (
-        <section id="about" class="section-guttered">
-          <span class="gutter-inline-start"></span>
+        <Section id="about">
           <div class="about">
             <h2 data-tina-field={tinaField(cv.about, "heading")}>{cv.about.heading}</h2>
 
@@ -98,14 +91,11 @@ const sections = cv
               <RichText content={cv.about.body} />
             </div>
           </div>
-          <span class="gutter-inline-end"></span>
-        </section>
+        </Section>
       )}
 
       {cv.highlights && (
-        <section id="highlights" class="section-guttered">
-          <span class="gutter-inline-start"></span>
-
+        <Section id="highlights">
           <div class="highlights">
             <h2 data-tina-field={tinaField(cv.highlights, "heading")}>{cv.highlights.heading}</h2>
 
@@ -141,13 +131,11 @@ const sections = cv
               ))}
             </div>
           </div>
-          <span class="gutter-inline-end"></span>
-        </section>
+        </Section>
       )}
 
       {cv.experience && (
-        <section id="experience" class="section-guttered">
-          <span class="gutter-inline-start"></span>
+        <Section id="experience">
           <div class="experience">
             <h2 data-tina-field={tinaField(cv.experience, "heading")}>{cv.experience.heading}</h2>
 
@@ -185,13 +173,11 @@ const sections = cv
               })}
             </ol>
           </div>
-          <span class="gutter-inline-end"></span>
-        </section>
+        </Section>
       )}
 
       {cv.skills && (
-        <section id="skills" class="section-guttered">
-          <span class="gutter-inline-start"></span>
+        <Section id="skills">
           <div class="skills">
             <h2 data-tina-field={tinaField(cv.skills, "heading")}>{cv.skills.heading}</h2>
 
@@ -205,14 +191,11 @@ const sections = cv
               ))}
             </div>
           </div>
-          <span class="gutter-inline-end"></span>
-        </section>
+        </Section>
       )}
 
       {cv.technical && (
-        <section id="technical" class="section-guttered">
-          <span class="gutter-inline-start"></span>
-
+        <Section id="technical">
           <div class="technical">
             <h2 data-tina-field={tinaField(cv.technical, "heading")}>{cv.technical.heading}</h2>
             <dl>
@@ -228,13 +211,11 @@ const sections = cv
               ))}
             </dl>
           </div>
-          <span class="gutter-inline-end"></span>
-        </section>
+        </Section>
       )}
 
       {cv.education && (
-        <section id="education" class="section-guttered">
-          <span class="gutter-inline-start"></span>
+        <Section id="education">
           <div class="education">
             <h2 data-tina-field={tinaField(cv.education, "heading")}>{cv.education.heading}</h2>
 
@@ -247,15 +228,12 @@ const sections = cv
               ))}
             </ol>
           </div>
-          <span class="gutter-inline-end"></span>
-        </section>
+        </Section>
       )}
     </main>
 
-    <footer class="section-guttered">
-      <span class="gutter-inline-start"></span>
+    <Section as="footer">
       <div class="footer">Last updated <time datetime={updated.isoDate}>{updated.label}</time></div>
-      <span class="gutter-inline-end"></span>
-    </footer>
+    </Section>
   </>
 )}

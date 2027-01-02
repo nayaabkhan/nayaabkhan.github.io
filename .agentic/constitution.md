@@ -25,7 +25,8 @@ The design is heavily inspired by zed.dev.
 - **Astro 7**, static output. Pages are prerendered.
 - **TinaCMS** on Tina Cloud for visual editing. Content is stored in Git; every save in the editor is a commit on `master`.
 - **Cloudflare Workers** hosting (`@astrojs/cloudflare`, `cloudflare.config.ts`), built and deployed by Workers Builds.
-- **Plain CSS** in `public/styles.css`, originally hand-written. No CSS framework.
+- **Plain CSS**, originally hand-written. No CSS framework. Page-wide styles live in `public/styles.css`; a component's
+  own styles live in its `<style>` block, inside `@layer components` (see Decisions).
 
 ## Decisions
 
@@ -44,6 +45,10 @@ The design is heavily inspired by zed.dev.
   print stylesheet on first request after a deploy, stored in KV per build, and warmed by the deploy command (task `03-pdf`).
 - 2026-12-31: SEO/AIO outputs (meta tags, JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`, `og.png`) are all generated
   from `content/cv.json` at build time. Never hand-maintain them.
+- 2027-01-02: Front-end markup is being split into Astro components that own their styles (task `05-components`).
+  Component `<style>` blocks wrap their rules in `@layer components`. Astro's scoping adds an attribute to every
+  selector, which would beat page rules in `styles.css` (e.g. `.nav-mobile { display: none }`); unlayered rules
+  always win over layered ones, so page styles can still adjust a component.
 
 # Project map
 
@@ -53,8 +58,9 @@ The design is heavily inspired by zed.dev.
 | Content schema | `tina/collections/cv.ts`, `tina/config.ts` |
 | Page and rendering | `src/pages/index.astro`, `src/components/CvBody.astro` |
 | Rich-text rendering | `src/components/rich/` (`RichText`, `BulletList`, `Link`, `Inline`) |
+| Layout components | `src/components/layout/` (`Section`: full-width band with gutters) |
 | Visual-editing route | `src/pages/tina-island/[name].ts`, `src/lib/islands.ts`, `src/lib/data.ts` |
-| Styles, fonts, images | `public/` |
+| Styles, fonts, images | `public/`; component styles in each component's `<style>` |
 | SEO and AIO | `src/lib/seo.ts` (JSON-LD), `src/pages/{robots.txt,sitemap.xml,llms.txt}.ts`, `src/lib/cv-markdown.ts` |
 | Preview image | `scripts/generate-og.mjs` → `public/og.png` (generated, git-ignored) |
 | Response headers | `public/_headers` (merged with the Cloudflare adapter's own rules) |

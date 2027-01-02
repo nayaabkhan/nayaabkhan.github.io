@@ -108,27 +108,6 @@ input, button {
   display: contents;
 }
 
-.section-guttered {
-  --gutter-size: 1rem;
-  --max-column-size: 70rem;
-
-  border-block-end: 1px solid var(--color-line);
-
-  display: grid;
-  grid-template-columns:
-    minmax(var(--gutter-size), 1fr)
-    minmax(0, var(--max-column-size))
-    minmax(var(--gutter-size), 1fr);
-}
-
-.gutter-inline-start {
-  border-inline-end: 1px solid var(--color-line);
-}
-
-.gutter-inline-end {
-  border-inline-start: 1px solid var(--color-line);
-}
-
 .pattern-overlay {
   pointer-events: none;
   position: absolute;
@@ -625,16 +604,10 @@ input, button {
     background: white;
   }
 
-  .section-guttered {
-    display: block;
-  }
-
-  /* Screen-only furniture. After .section-guttered, which the header and mobile nav also carry. */
+  /* Screen-only furniture. */
   .header,
   .nav-mobile,
-  .pattern-overlay,
-  .gutter-inline-start,
-  .gutter-inline-end {
+  .pattern-overlay {
     display: none;
   }
 
